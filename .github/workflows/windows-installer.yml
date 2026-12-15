@@ -1,64 +1,57 @@
 name: Windows Installer
-
 on:
   push:
-    tags:
-      - "v*"
+    tags: ["v*"]
   workflow_dispatch:
-
 permissions:
   contents: write
-
 env:
   DEPS_PATH: project/BuildDependencies
-
 jobs:
-  build:
+  ffmpeg:
     runs-on: windows-latest
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-
-      - name: Restore dependency cache
-        uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v4
         id: deps-cache
         with:
           path: ${{ env.DEPS_PATH }}
           key: oryti-windeps-${{ hashFiles('tools/buildsteps/windows/**', 'version.txt') }}
-
-      - name: Download prebuilt dependencies
-        shell: cmd
+      - shell: cmd
         run: tools\buildsteps\windows\x64\download-dependencies.bat
-
-      - name: Download MSYS2
-        shell: cmd
+      - shell: cmd
         run: tools\buildsteps\windows\x64\download-msys2.bat
-
-      - name: Build FFmpeg (mingwlibs)
-        shell: cmd
+      - shell: cmd
         run: tools\buildsteps\windows\x64\make-mingwlibs.bat
-
-      - name: Save dependency cache
-        if: always() && steps.deps-cache.outputs.cache-hit != 'true'
+      - if: always() && steps.deps-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ env.DEPS_PATH }}
           key: ${{ steps.deps-cache.outputs.cache-primary-key }}
-
-      - name: Build oryti and create installer
-        shell: cmd
+  installer:
+    needs: ffmpeg
+    runs-on: windows-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.DEPS_PATH }}
+          key: oryti-windeps-${{ hashFiles('tools/buildsteps/windows/**', 'version.txt') }}
+          fail-on-cache-miss: true
+      - shell: cmd
+        run: tools\buildsteps\windows\x64\download-dependencies.bat
+      - shell: cmd
+        run: tools\buildsteps\windows\x64\download-msys2.bat
+      - shell: cmd
         run: tools\buildsteps\windows\x64\BuildSetup.bat clean noprompt nobinaryaddons
-
-      - name: Locate installer
-        shell: pwsh
+      - shell: pwsh
         run: |
           $exe = Get-ChildItem -Path project\Win32BuildSetup -Filter *.exe | Select-Object -First 1
           if ($null -eq $exe) { throw "Installer exe not found" }
           echo "INSTALLER_PATH=$($exe.FullName)" >> $env:GITHUB_ENV
-          echo "Found installer: $($exe.Name)"
-
-      - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v2
         with:
           files: ${{ env.INSTALLER_PATH }}
           name: Oryti ${{ github.ref_name }}
