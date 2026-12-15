@@ -1,0 +1,26 @@
+# Auto generated cmake/treedata/common/addon_dev_kit.txt.
+# See oryti/addons/oryti-dev-kit/tools/code-generator.py.
+
+oryti/addons/oryti-dev-kit/include/oryti addons_oryti-dev-kit_include_oryti
+oryti/addons/oryti-dev-kit/include/oryti/c-api addons_oryti-dev-kit_include_oryti_c-api
+oryti/addons/oryti-dev-kit/include/oryti/c-api/platform addons_oryti-dev-kit_include_oryti_c-api_platform
+oryti/addons/oryti-dev-kit/include/oryti/c-api/platform/android addons_oryti-dev-kit_include_oryti_c-api_platform_android
+oryti/addons/oryti-dev-kit/include/oryti/c-api/addon-instance addons_oryti-dev-kit_include_oryti_c-api_addon-instance
+oryti/addons/oryti-dev-kit/include/oryti/c-api/addon-instance/inputstream addons_oryti-dev-kit_include_oryti_c-api_addon-instance_inputstream
+oryti/addons/oryti-dev-kit/include/oryti/c-api/addon-instance/pvr addons_oryti-dev-kit_include_oryti_c-api_addon-instance_pvr
+oryti/addons/oryti-dev-kit/include/oryti/c-api/gui addons_oryti-dev-kit_include_oryti_c-api_gui
+oryti/addons/oryti-dev-kit/include/oryti/c-api/gui/dialogs addons_oryti-dev-kit_include_oryti_c-api_gui_dialogs
+oryti/addons/oryti-dev-kit/include/oryti/c-api/gui/controls addons_oryti-dev-kit_include_oryti_c-api_gui_controls
+oryti/addons/oryti-dev-kit/include/oryti/c-api/gui/input addons_oryti-dev-kit_include_oryti_c-api_gui_input
+oryti/addons/oryti-dev-kit/include/oryti/platform addons_oryti-dev-kit_include_oryti_platform
+oryti/addons/oryti-dev-kit/include/oryti/platform/android addons_oryti-dev-kit_include_oryti_platform_android
+oryti/addons/oryti-dev-kit/include/oryti/addon-instance addons_oryti-dev-kit_include_oryti_addon-instance
+oryti/addons/oryti-dev-kit/include/oryti/addon-instance/peripheral addons_oryti-dev-kit_include_oryti_addon-instance_peripheral
+oryti/addons/oryti-dev-kit/include/oryti/addon-instance/inputstream addons_oryti-dev-kit_include_oryti_addon-instance_inputstream
+oryti/addons/oryti-dev-kit/include/oryti/addon-instance/pvr addons_oryti-dev-kit_include_oryti_addon-instance_pvr
+oryti/addons/oryti-dev-kit/include/oryti/gui addons_oryti-dev-kit_include_oryti_gui
+oryti/addons/oryti-dev-kit/include/oryti/gui/dialogs addons_oryti-dev-kit_include_oryti_gui_dialogs
+oryti/addons/oryti-dev-kit/include/oryti/gui/controls addons_oryti-dev-kit_include_oryti_gui_controls
+oryti/addons/oryti-dev-kit/include/oryti/gui/input addons_oryti-dev-kit_include_oryti_gui_input
+oryti/addons/oryti-dev-kit/include/oryti/gui/gl addons_oryti-dev-kit_include_oryti_gui_gl
+oryti/addons/oryti-dev-kit/include/oryti/tools addons_oryti-dev-kit_include_oryti_tools

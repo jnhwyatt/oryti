@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="oryti.gui" version="5.17.0" provider-name="Team Oryti">
+  <backwards-compatibility abi="5.17.0"/>
+  <requires>
+    <import addon="oryti.core" version="0.1.0"/>
+  </requires>
+  <extension-point id="skin" schema="skin.xsd"/>
+</addon>

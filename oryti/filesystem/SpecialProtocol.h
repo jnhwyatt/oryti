@@ -1,0 +1,85 @@
+/*
+ *  Copyright (C) 2005-2018 Team Oryti
+ *  This file is part of Oryti - https://oryti.tv
+ *
+ *  SPDX-License-Identifier: GPL-2.0-or-later
+ *  See LICENSES/README.md for more information.
+ */
+
+#pragma once
+
+#include <map>
+#include <string>
+
+class CProfileManager;
+
+// static class for path translation from our special:// URLs.
+
+/* paths are as follows:
+
+ special://oryti/          - the main ORYTI folder (i.e. where the app resides).
+ special://home/          - a writeable version of the main ORYTI folder
+                             Linux: ~/.oryti/
+                             OS X:  ~/Library/Application Support/Oryti/
+                             Win32: ~/Application Data/ORYTI/
+ special://envhome/       - on posix systems this will be equal to the $HOME
+ special://userhome/      - a writable version of the user home directory
+                             Linux, OS X: ~/.oryti
+                             Win32: home directory of user
+ special://masterprofile/ - the master users userdata folder - usually special://home/userdata
+                             Linux: ~/.oryti/userdata/
+                             OS X:  ~/Library/Application Support/Oryti/UserData/
+                             Win32: ~/Application Data/ORYTI/UserData/
+ special://profile/       - the current users userdata folder - usually special://masterprofile/profiles/<current_profile>
+                             Linux: ~/.oryti/userdata/profiles/<current_profile>
+                             OS X:  ~/Library/Application Support/Oryti/UserData/profiles/<current_profile>
+                             Win32: ~/Application Data/ORYTI/UserData/profiles/<current_profile>
+
+ special://temp/          - the temporary directory.
+                             Linux: ~/.oryti/temp
+                             OS X:  ~/
+                             Win32: ~/Application Data/ORYTI/cache
+*/
+class CURL;
+class CSpecialProtocol
+{
+public:
+  static void RegisterProfileManager(const CProfileManager &profileManager);
+  static void UnregisterProfileManager();
+
+  static void SetProfilePath(const std::string &path);
+  static void SetORYTIPath(const std::string &path);
+  static void SetORYTIBinPath(const std::string &path);
+  static void SetORYTIBinAddonPath(const std::string &path);
+  static void SetORYTIAltBinAddonPath(const std::string &path);
+  static void SetORYTIFrameworksPath(const std::string &path);
+  static void SetHomePath(const std::string &path);
+  static void SetUserHomePath(const std::string &path);
+  static void SetEnvHomePath(const std::string &path);
+  static void SetMasterProfilePath(const std::string &path);
+  static void SetTempPath(const std::string &path);
+  static void SetLogPath(const std::string &dir);
+
+  static bool ComparePath(const std::string &path1, const std::string &path2);
+  static void LogPaths();
+
+  static std::string TranslatePath(const std::string &path);
+  static std::string TranslatePath(const CURL &url);
+  static std::string TranslatePathConvertCase(const std::string& path);
+
+private:
+  static const CProfileManager *m_profileManager;
+
+  static void SetPath(const std::string &key, const std::string &path);
+  static std::string GetPath(const std::string &key);
+
+  static std::map<std::string, std::string> m_pathMap;
+};
+
+#ifdef TARGET_WINDOWS
+#define PATH_SEPARATOR_CHAR '\\'
+#define PATH_SEPARATOR_STRING "\\"
+#else
+#define PATH_SEPARATOR_CHAR '/'
+#define PATH_SEPARATOR_STRING "/"
+#endif

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.oryti.versioncheck" name="Version Check" version="0.5.27+matrix.1" provider-name="Team Oryti">
+  <requires>
+    <import addon="oryti.python" version="3.0.0"/>
+  </requires>
+  <extension point="oryti.service" library="resources/lib/runner.py"/>
+  <extension point="oryti.addon.metadata">
+    <news>
+- Fix crash when lsb_release cannot be executed on linux
+        </news>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later, GPL-3.0-or-later, Apache-2.0</license>
+    <forum>https://forum.oryti.tv/showthread.php?tid=160228</forum>
+    <website>https://oryti.tv</website>
+    <source>https://github.com/ORYTI-Addons/service.oryti.versioncheck</source>
+    <summary lang="be_BY">Oryti Version Check правярае наяўнасць апошняй версіі.</summary>
+    <summary lang="bg_BG">Проверява дали ползвате най-новата версия на Oryti.</summary>
+    <summary lang="bs_BA">Oryti Verzijski Provjerač provjerava imate li najnoviju izdanu verziju.</summary>
+    <summary lang="ca_ES">Oryti Version Check comprova si està utilitzant la última versió publicada.</summary>
+    <summary lang="cs_CZ">Kontrola verze Oryti, zkontroluje, zda používáte nejnovější vydanou verzi.</summary>
+    <summary lang="da_DK">Oryti Version Check undersøger om du benytter den nyeste version.</summary>
+    <summary lang="de_DE">Oryti Version Check prüft, ob die neuste Version von Oryti installiert ist.</summary>
+    <summary lang="el_GR">Ο Έλεγχος Έκδοσης Oryti εξετάζει αν έχετε την πιο πρόσφατη έκδοση του προγράμματος.</summary>
+    <summary lang="en_GB">Oryti Version Check checks if you are running latest released version.</summary>
+    <summary lang="en_NZ">Oryti Version Check checks if you are running latest released version.</summary>
+    <summary lang="en_US">Oryti Version Check checks if you are running latest released version.</summary>
+    <summary lang="es_ES">Oryti Version Check comprueba si está ejecutando la última versión de Oryti.</summary>
+    <summary lang="es_MX">Oryti Version Check comprueba si estás ejecutando la última versión de Oryti publicada.</summary>
+    <summary lang="et_EE">Kontrollitakse, kas kasutuses on uusim Oryti väljalase.</summary>
+    <summary lang="fa_IR">بررسی نگارش کودی، بررسی می‌کند که جدیدترین نگارش ارائه‌شده را اجرا کنید.</summary>
+    <summary lang="fi_FI">Oryti Version Check tarkistaa käytätkö sovelluksen viimeisintä versiota.</summary>
+    <summary lang="fr_CA">Le contrôleur de version Oryti vérifie si vous utilisez la dernière version parue.</summary>
+    <summary lang="fr_FR">Oryti Version Check vérifie que vous utilisez la dernière version.</summary>
+    <summary lang="gl_ES">Oryti Version Check verifica se está a executar a última versión.</summary>
+    <summary lang="he_IL">בודק גרסת Oryti מוודא אם אתה מריץ את הגרסה הרשמית האחרונה.</summary>
+    <summary lang="hr_HR">Oryti Version Check provjerava imate li zadnju izdanu inačicu.</summary>
+    <summary lang="hu_HU">Az Oryti verzió ellenőrző megvizsgálja, hogy a legújabb kiadást futtatja-e.</summary>
+    <summary lang="id_ID">Oryti Version Check mengecek apakah Anda menggunakan versi rilis terbaru.</summary>
+    <summary lang="is_IS">Oryti Version Check athugar hvort þú sért að keyra nýjustu viðurkennda útgáfu.</summary>
+    <summary lang="it_IT">Oryti Version Check controlla se stai utilizzando l'ultima versione disponibile.</summary>
+    <summary lang="ko_KR">Oryti Version Checks는 최신 정식 릴리즈 버전을 사용중인지 검사해줍니다.</summary>
+    <summary lang="lt_LT">Oryti Version Check patikrina ar naudojate naujausią versiją.</summary>
+    <summary lang="lv_LV">Oryti versijas pārbaude pārbauda, vai izmantojat jaunāko versiju.</summary>
+    <summary lang="nb_NO">Oryti Versjonsettersyn sjekker om du kjører den sist utgitte versjonen.</summary>
+    <summary lang="nl_NL">Oryti versie-check controleert of je de laatst beschikbare versie hebt.</summary>
+    <summary lang="oc_FR">Oryti Version Check verifica s’executatz la darrièra version sortida.</summary>
+    <summary lang="pl_PL">Dodatek Version Check sprawdza, czy używasz najnowszej wersji Oryti.</summary>
+    <summary lang="pt_BR">Oryti Version Check verifica se você está executando a versão mais recente.</summary>
+    <summary lang="pt_PT">O Oryti Version Check verifica se a sua versão de lançamento do Oryti está actualizada.</summary>
+    <summary lang="ro_RO">Verificare versiune Oryti verifică dacă folosiți ultima versiune lansată.</summary>
+    <summary lang="ru_RU">Oryti Version Check проверяет наличие последней версии.</summary>
+    <summary lang="sk_SK">Oryti Kontrola verzií overuje, či používate najnovšiu vydanú verziu.</summary>
+    <summary lang="sl_SI">Preverjalnik različic Oryti preveri, ali je nameščena zadnja objavljena različica.</summary>
+    <summary lang="sv_SE">Oryti Version Check kontrollerar om du använder den senaste versionen.</summary>
+    <summary lang="tr_TR">Oryti Sürüm Kontrol, yayınlanmış son sürümü kullanıp kullanmadığınızı kontrol eder.</summary>
+    <summary lang="vi_VN">Oryti Version Check kiểm tra xem bạn có đang chạy phiên bản mới nhất được phát hành hay không.</summary>
+    <summary lang="zh_CN">Oryti 版本检查检查你使用的是否为最新发布的版本。</summary>
+    <summary lang="zh_TW">Oryti版本檢查器會檢查您執行中的是否是最新版本。</summary>
+    <description lang="be_BY">Oryti Version Check працуе толькі на пэўнай колькасці платформ і дыстрыбутываў, версіі якіх могуць адрознівацца паміж сабой. Каб даведацца больш падрабязна, наведайце саoryti.tv.</description>
+    <description lang="bg_BG">Oryti Version Check поддържа няколко платформи/дистрибуции. За повече информация посетете страницата www.oryti.tv</description>
+    <description lang="bs_BA">Oryti Verzijski Provjerač podržava samo određeni broj platformi/distribucija jer njihova izdanja se međusobno mogu razlikovati. Za više informacija posjetite oryti.tv web stranicu.</description>
+    <description lang="ca_ES">Oryti Version Check només és compatible amb una sèrie de plataformes / distribucions ja que les ultimes versions poden ser diferents entre elles. Per obtenir més informació, visiteu el lloc web oryti.tv.</description>
+    <description lang="cs_CZ">Kontrola verze Oryti podporuje pouze několik platforem/distribucí a verze mezi nimi se můžou lišit. Pro více informací navštivte webové stránky oryti.tv.</description>
+    <description lang="da_DK">Oryti Version Check kan kun undersøge for opdateringer for visse platforme/udgaver, da udgivelserne kan variere mellem dem. For mere information, besøg oryti.tv.</description>
+    <description lang="de_DE">Oryti Version Check unterstützt nur ausgewählte Plattformen/Distributionen, da sich die jeweiligen Veröffentlichungen unterscheiden können. Mehr Informationen dazu gibt es auf der oryti.tv-Website.</description>
+    <description lang="el_GR">Ο Έλεγχος Έκδοσης Oryti υποστηρίζει μόνο ορισμένα λειτουργικά συστήματα/διανομές, καθώς οι εκδόσεις διαφέρουν για το καθένα. Για περισσότερες πληροφορίες επισκεφθείτε το oryti.tv</description>
+    <description lang="en_GB">Oryti Version Check only supports a number of platforms/distros as releases may differ between them. For more information visit the oryti.tv website.</description>
+    <description lang="en_NZ">Oryti Version Check only supports a number of platforms/distros as releases may differ between them. For more information visit the oryti.tv website.</description>
+    <description lang="en_US">Oryti Version Check only supports a number of platforms/distros as releases may differ between them. For more information visit the oryti.tv website.</description>
+    <description lang="es_ES">Oryti Version Check solo soporta un número limitado de plataformas/distribuciones, ya que los lanzamientos pueden diferir entre ellos. Para más información, visite la web de oryti.tv.</description>
+    <description lang="es_MX">Oryti Version Check solo soporta un número de plataformas/distros dado que las versiones pueden diferir. Para más información visita el sitio web de oryti.tv.</description>
+    <description lang="et_EE">Toetatud on ainult osad platvormid/distrod, kuna väljalasked võivad nende vahel erineda. Lisateavet leiab aadressilt oryti.tv.</description>
+    <description lang="fa_IR">بررسی نگارش کودی تنها چند بن‌سازه/توزیع را که ممکن است ارائه‌ها رویشان تفاوت داشته باشند بررسی می‌کند. برای اطّلاعات بیش‌تر، پایگاه وب oryti.tv را ببینید.</description>
+    <description lang="fi_FI">Oryti Version Check tukee vain joitakin alustoja/distroja, koska julkaisut saattavat poiketa toisistaan. Lue lisää oryti.tv-sivustolta.</description>
+    <description lang="fr_CA">Le contrôleur de version Oryti ne prend en charge qu'un certain nombre de plate-formes/distributions car les versions peuvent varier entre elles. Pour plus d'informations, visitez le site Web oryti.tv.</description>
+    <description lang="fr_FR">Oryti Version Check ne prend en charge qu'un certain nombre de plateformes/distributions car les versions peuvent varier entre elles. Pour plus d'informations, consulter le site Web oryti.tv.</description>
+    <description lang="gl_ES">Oryti Version Check só soporta un número limitado de plataformas/distribucións, xa que os lanzamentos poden diferir entre eles. Para máis información visitar o sitio web de oryti.tv.</description>
+    <description lang="he_IL">בודק גרסת Oryti תומך רק במספר פלטפורמות/הפצות מאחר שסימון הגרסאות שונה בין אחת לשניה. למידע נוסף בקר באתר oryti.tv.</description>
+    <description lang="hr_HR">Oryti Version Check podržava samo određen broj platformi/distribucija budući da se njihova izdanja međusobno mogu razlikovati. Za više informacija posjetite oryti.tv web stranicu.</description>
+    <description lang="hu_HU">Az Oryti verzió-ellenőrző csak néhány platformot / disztribúciót támogat, mert a kiadások között különbségek lehetnek. További információkért keresse fel az oryti.tv oldalt.</description>
+    <description lang="id_ID">Oryti Version Check hanya mendukung beberapa platform/distro karena rilisnya mungkin berbeda-beda. Untuk informasi lebih lanjut kunjungi situs oryti.tv.</description>
+    <description lang="is_IS">Athugun á útgáfu Oryti styður fjölda stýrikerfa/dreifinga þar sem útgáfur geta verið mismunandi á milli þeirra. Farðu inn á Oryti.tv til að fá nánari upplýsingar.</description>
+    <description lang="it_IT">Oryti Version Check supporta solo un certo numero di piattaforme/distribuzioni poiché le versioni potrebbero differire tra loro. Per ulteriori informazioni, visita il sito Web oryti.tv.</description>
+    <description lang="ko_KR">Oryti 버전 확인은 릴리스가 다를 수 있으므로 다수 플랫폼/배포판만 지원합니다. 자세한 내용은 oryti.tv 웹사이트를 방문하세요.</description>
+    <description lang="lt_LT">Oryti Version Check palaiko tik kelias platformas/distribucijas, nes leidimai tarp jų gali skirtis. Norėdami gauti daugiau informacijos, apsilankykite Oryti.tv puslapyje.</description>
+    <description lang="lv_LV">Oryti versijas pārbaude tiek atbalstīta tikai dažās platformās/distributīvos, un tās var atšķirties viena no otras. Lai iegūtu vairāk informācijas, apmeklējiet oryti.tv vietni.</description>
+    <description lang="nb_NO">Oryti Versjonsettersyn støtter kun noen plattformer/distribusjoner fordi utgivelser kan være forskjellige mellom dem. Besøk oryti.tv for mer informasjon.</description>
+    <description lang="nl_NL">Oryti versie check ondersteunt alleen een aantal platforms/distro`s omdat uitgaven verschillen tussen hen. Voor meer informatie bezoek de oryti.tv website.</description>
+    <description lang="pl_PL">Dodatek Version Check wspiera tylko część platform i dystrybucji. Więcej informacji na stronie oryti.tv.</description>
+    <description lang="pt_BR">Verificador de versões do Oryti somente suporta algumas plataformas/distros em que os lançamentos podem diferenciar entre si. Para maiores informações visite o website oryti.tv.</description>
+    <description lang="pt_PT">O Oryti Version Check suporta apenas algumas plataformas/distribuições, porque os lançamentos podem não ser sempre idênticos. Para mais informação, visite o site oryti.tv.</description>
+    <description lang="ru_RU">Oryti Version Check поддерживается только на ряде платформ/дистрибутивов и они могут различаться между собой. Для получения доп. информации посетите сайт oryti.tv.</description>
+    <description lang="sk_SK">Kontrola verzie Oryti podporuje iba niekoľko platforiem/distribúcií keďže vydania sa môžu medzi nimi líšiť. Pre viac informácií navštívte webové stránky oryti.tv.</description>
+    <description lang="sl_SI">Preverjalnik različic Oryti podpira le nekatera okolja, saj se te lahko med njimi močno razlikujejo. Več podrobnosti o tem je na voljo na spletišču oryti.tv.</description>
+    <description lang="sv_SE">Oryti Version Check stöder endeast ett antal plattformar/distributioner eftersom utgivningar kan skilja mellan dessa. För mer information besök oryti.tv webplatsen.</description>
+    <description lang="tr_TR">Oryti Sürüm Kontrol, sürümler arasında değişiklik olduğu için sadece birkaç platform/dağıtım destekler. Daha fazla bilgi için oryti.tv web sitesini ziyaret edin.</description>
+    <description lang="vi_VN">Oryti Version Check chỉ hỗ trợ một số nền tảng/phân phối vì các bản phát hành có thể khác nhau giữa chúng. Để biết thêm thông tin, hãy truy cập trang web oryti.tv.</description>
+    <description lang="zh_CN">Oryti 版本检查只支持部分平台/发行版，它们之间的版本可能会有所不同。欲了解更多信息，请访问 oryti.tv 网站。</description>
+    <description lang="zh_TW">由於各發行版之間的差異，Oryti版本檢查器只支援部分平台及版本號。更多資訊請參閱oryti.tv網站。</description>
+    <disclaimer lang="be_BY">Выкарыстоўвайце гэты скрыпт па ўласным жаданні. Каб даведацца больш падрабязна, наведайце oryti.tv</disclaimer>
+    <disclaimer lang="bg_BG">Ползвайте скрипта свободно. За повече информация посетете www.oryti.tv</disclaimer>
+    <disclaimer lang="bs_BA">Slobodno koristite ovu skriptu ako želite. Za više informacija posjetite oryti.tv</disclaimer>
+    <disclaimer lang="ca_ES">Sigues lliure d'utilitzar aquest script. Per més informació visita oryti.tv</disclaimer>
+    <disclaimer lang="cs_CZ">Neváhejte použít tento skript. Pro více informací navštivte oryti.tv</disclaimer>
+    <disclaimer lang="da_DK">Du er velkommen til at bruge dette script. For information, besøg oryti.tv</disclaimer>
+    <disclaimer lang="de_DE">Dieses Skript ist sehr nützlich und jeder sollte es verwenden. Mehr Informationen dazu gibt es auf der oryti.tv-Website</disclaimer>
+    <disclaimer lang="el_GR">Χρησιμοποιήστε αυτό το script ελεύθερα. Για πληροφορίες επισκεφθείτε το oryti.tv</disclaimer>
+    <disclaimer lang="en_GB">Feel free to use this script. For information visit oryti.tv</disclaimer>
+    <disclaimer lang="en_NZ">Feel free to use this script. For information visit oryti.tv</disclaimer>
+    <disclaimer lang="en_US">Feel free to use this script. For information visit oryti.tv</disclaimer>
+    <disclaimer lang="es_ES">Puede usar libremente este programa. Para más información, visite oryti.tv</disclaimer>
+    <disclaimer lang="es_MX">Siéntete libre de utilizar este script. Para mas información visita oryti.tv</disclaimer>
+    <disclaimer lang="et_EE">Kasuta seda skripti julgelt. Lisateavet leiab aadressilt oryti.tv</disclaimer>
+    <disclaimer lang="fa_IR">برای استفاده از این کدنوشته، احساس راحتی داشته باشید. برای اطّلاعات بیش‌تر oryti.tv را ببینید</disclaimer>
+    <disclaimer lang="fi_FI">Käytä tätä komentosarjaa vapaasti. Lue lisää oryti.tv-sivustolta.</disclaimer>
+    <disclaimer lang="fr_CA">N'hésitez pas à utiliser ce script. Pour plus d'informations visitez oryti.tv</disclaimer>
+    <disclaimer lang="fr_FR">N'hésitez pas à utiliser ce script. Pour plus d'informations, visitez oryti.tv</disclaimer>
+    <disclaimer lang="gl_ES">Síntase libre de usar este script, para máis información visitar oryti.tv.</disclaimer>
+    <disclaimer lang="he_IL">תרגיש חופשי להשתמש בסקריפט זה. למידע נוסף בקר ב-oryti.tv</disclaimer>
+    <disclaimer lang="hr_HR">Slobodno koristite ovu skriptu. Za više informacija posjetite oryti.tv</disclaimer>
+    <disclaimer lang="hu_HU">Használja bátran ezt a szkriptet! Információkért keresse fel az oryti.tv oldalt!</disclaimer>
+    <disclaimer lang="id_ID">Jangan sungkan menggunakan script ini. Untuk informasi hubungi oryti.tv</disclaimer>
+    <disclaimer lang="is_IS">Notaðu þessa skriftu eins og þig lystir. Til að vita meira ættirðu að skoða oryti.tv</disclaimer>
+    <disclaimer lang="it_IT">Sentiti libero di usare questo script. Per informazioni visita oryti.tv</disclaimer>
+    <disclaimer lang="ja_JP">このスクリプトをお使いください。詳しくは oryti.tv を参照してください</disclaimer>
+    <disclaimer lang="ko_KR">이 스크립트를 자유롭게 사용하세요. 관련 정보는 oryti.tv를 방문하세요</disclaimer>
+    <disclaimer lang="lt_LT">Galite laisvai naudoti šį scenarijų. Apsilankykite oryti.tv, norėdami gauti daugiau informacijos.</disclaimer>
+    <disclaimer lang="lv_LV">Brīvi izmantojiet šo skriptu pēc saviem ieskatiem. Lai iegūtu vairāk informācijas, apmeklējiet oryti.tv vietni</disclaimer>
+    <disclaimer lang="nb_NO">Du har fri tillatelse til å benytte dette skriptet. Besøk oryti.tv for informasjon</disclaimer>
+    <disclaimer lang="nl_NL">Gebruik dit script vrijblijvend. Voor meer informatie bezoek oryti.tv</disclaimer>
+    <disclaimer lang="oc_FR">Siatz liure d’utilizar aqueste script. Per d’informacions consultatz oryti.tv</disclaimer>
+    <disclaimer lang="pl_PL">Zapraszamy do używania tego dodatku. Więcej informacji na stronie oryti.tv</disclaimer>
+    <disclaimer lang="pt_BR">Sinta-se livre para usar este script. Para maiores informações visite oryti.tv</disclaimer>
+    <disclaimer lang="pt_PT">Esteja à vontade para usar este script. Para mais informação, visite oryti.tv.</disclaimer>
+    <disclaimer lang="ro_RO">Simțiți-vă liberi să folosiți acest script. Pentru informații vizitați oryti.tv</disclaimer>
+    <disclaimer lang="ru_RU">Используйте этот скрипт на свое усмотрение. Для информации посетите oryti.tv</disclaimer>
+    <disclaimer lang="sk_SK">Neváhajte použiť tento skript. Pre viac informácií navštívte oryti.tv</disclaimer>
+    <disclaimer lang="sl_SI">Izvolite uporabiti ta skript. Za dodatne informacije obiščite oryti.tv</disclaimer>
+    <disclaimer lang="sv_SE">Använd gärna detta skript. För information, besök oryti.tv</disclaimer>
+    <disclaimer lang="tr_TR">Bu betiği kullanmaktan çekinmeyin. Daha fazla bilgi için oryti.tv adresini ziyaret edin</disclaimer>
+    <disclaimer lang="vi_VN">Hãy sử dụng tập lệnh này. Để biết thêm thông tin, truy cập oryti.tv</disclaimer>
+    <disclaimer lang="zh_CN">可放心使用此脚本，更多信息访问 oryti.tv</disclaimer>
+    <disclaimer lang="zh_TW">歡迎使用本腳本，相關資訊請參閱oryti.tv</disclaimer>
+  </extension>
+</addon>

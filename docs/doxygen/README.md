@@ -1,0 +1,5 @@
+![Oryti Logo](../resources/banner_slim.png)
+
+# Oryti's Doxygen Documentation
+To generate Oryti's doxygen documentation, run `doxygen Doxyfile.doxy` in this directory. Generated documentation will be located a directory level up (docs) inside `html`.
+

@@ -1,0 +1,8 @@
+oryti/cores                             cores
+oryti/cores/AudioEngine                 cores/audioengine
+oryti/cores/DllLoader                   cores/dll-loader
+oryti/cores/DllLoader/exports           cores/dll-loader/exports
+oryti/cores/DllLoader/exports/util      cores/dll-loader/exports/util
+oryti/cores/ExternalPlayer              cores/externalplayer
+oryti/cores/paplayer                    cores/paplayer
+oryti/cores/playercorefactory           cores/playercorefactory

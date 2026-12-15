@@ -1,0 +1,58 @@
+<addons>
+  <addon>audioencoder.oryti.builtin.aac</addon>
+  <addon>audioencoder.oryti.builtin.wma</addon>
+  <addon>game.controller.default</addon>
+  <addon>game.controller.keyboard</addon>
+  <addon>game.controller.mouse</addon>
+  <addon>game.controller.snes</addon>
+  <addon>oryti.binary.global.audioengine</addon>
+  <addon>oryti.binary.global.filesystem</addon>
+  <addon>oryti.binary.global.general</addon>
+  <addon>oryti.binary.global.gui</addon>
+  <addon>oryti.binary.global.main</addon>
+  <addon>oryti.binary.global.network</addon>
+  <addon>oryti.binary.global.tools</addon>
+  <addon>oryti.binary.instance.audiodecoder</addon>
+  <addon>oryti.binary.instance.audioencoder</addon>
+  <addon>oryti.binary.instance.game</addon>
+  <addon>oryti.binary.instance.imagedecoder</addon>
+  <addon>oryti.binary.instance.inputstream</addon>
+  <addon>oryti.binary.instance.peripheral</addon>
+  <addon>oryti.binary.instance.pvr</addon>
+  <addon>oryti.binary.instance.screensaver</addon>
+  <addon>oryti.binary.instance.vfs</addon>
+  <addon>oryti.binary.instance.videocodec</addon>
+  <addon>oryti.binary.instance.visualization</addon>
+  <addon>oryti.resource</addon>
+  <addon>metadata.album.universal</addon>
+  <addon>metadata.artists.universal</addon>
+  <addon>metadata.common.allmusic.com</addon>
+  <addon>metadata.common.fanart.tv</addon>
+  <addon>metadata.common.musicbrainz.org</addon>
+  <addon>metadata.common.theaudiodb.com</addon>
+  <addon>metadata.generic.albums</addon>
+  <addon>metadata.generic.artists</addon>
+  <addon>metadata.local</addon>
+  <addon>metadata.themoviedb.org.python</addon>
+  <addon>metadata.tvshows.themoviedb.org.python</addon>
+  <addon>repository.oryti.org</addon>
+  <addon>resource.images.weathericons.default</addon>
+  <addon>resource.language.en_gb</addon>
+  <addon>resource.uisounds.oryti</addon>
+  <addon>screensaver.oryti.builtin.black</addon>
+  <addon>screensaver.oryti.builtin.dim</addon>
+  <addon>script.module.pil</addon>
+  <addon>script.module.pycryptodome</addon>
+  <addon>skin.estuary</addon>
+  <addon>webinterface.default</addon>
+  <addon>oryti.addon</addon>
+  <addon>oryti.core</addon>
+  <addon>oryti.gui</addon>
+  <addon>oryti.json</addon>
+  <addon>oryti.metadata</addon>
+  <addon>oryti.python</addon>
+  <addon>oryti.webinterface</addon>
+  <addon optional="true">inputstream.adaptive</addon>
+  <addon optional="true">peripheral.joystick</addon>
+  <addon optional="true">service.oryti.versioncheck</addon>
+</addons>

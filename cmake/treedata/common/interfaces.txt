@@ -1,0 +1,6 @@
+oryti/interfaces                 interfaces
+oryti/interfaces/builtins        interfaces/builtins
+oryti/interfaces/generic         interfaces/generic
+oryti/interfaces/info            interfaces/info
+oryti/interfaces/json-rpc        interfaces/json-rpc
+oryti/interfaces/json-rpc/schema interfaces/json-rpc/schema

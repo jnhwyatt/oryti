@@ -1,0 +1,13 @@
+oryti/pvr                pvr
+oryti/pvr/addons         pvr/addons
+oryti/pvr/channels       pvr/channels
+oryti/pvr/dialogs        pvr/dialogs
+oryti/pvr/epg            pvr/epg
+oryti/pvr/filesystem     pvr/filesystem
+oryti/pvr/guilib         pvr/guilib
+oryti/pvr/guilib/guiinfo pvr/guilib/guiinfo
+oryti/pvr/providers      pvr/providers
+oryti/pvr/recordings     pvr/recordings
+oryti/pvr/settings       pvr/settings
+oryti/pvr/timers         pvr/timers
+oryti/pvr/windows        pvr/windows

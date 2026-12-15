@@ -1,0 +1,15 @@
+oryti/cores/RetroPlayer/process/ios    cores/RetroPlayer/process/ios
+oryti/cores/VideoPlayer/Process/ios    cores/VideoPlayer/Process/ios
+oryti/input/touch                      input/touch
+oryti/input/touch/generic              input/touch/generic
+oryti/platform/darwin                  platform/darwin
+oryti/platform/darwin/ios-common       platform/ios-common
+oryti/platform/darwin/ios-common/network  platform/ios-common/network
+oryti/platform/darwin/ios-common/storage platform/ios-common/storage
+oryti/platform/darwin/network          platform/darwin/network
+oryti/platform/darwin/peripherals      platform/darwin/peripherals
+oryti/platform/darwin/utils            platform/darwin/utils
+oryti/platform/posix                   posix
+oryti/platform/posix/filesystem        platform/posix/filesystem
+oryti/platform/posix/threads           platform/posix/threads
+oryti/platform/posix/utils             platform/posix/utils

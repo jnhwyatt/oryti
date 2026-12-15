@@ -1,0 +1,17 @@
+oryti/cores/VideoPlayer/Process/windows cores/VideoPlayer/Process/windows
+oryti/cores/VideoPlayer/VideoRenderers/windows cores/VideoPlayer/VideoRenderers/windows
+oryti/input/touch                       input/touch
+oryti/input/touch/generic               input/touch/generic
+oryti/network/mdns                      network/mdns
+oryti/platform/common/speech            platform/common/speech
+oryti/platform/win10                    platform/win10
+oryti/platform/win10/filesystem         platform/win10/filesystem
+oryti/platform/win10/network            platform/win10/network
+oryti/platform/win10/peripherals        platform/win10/peripherals
+oryti/platform/win10/powermanagement    platform/win10/powermanagement
+oryti/platform/win10/storage            platform/win10/storage
+oryti/platform/win10/threads            platform/win10/threads
+oryti/platform/win32/filesystem         platform/win32/filesystem
+oryti/platform/win32/utils              platform/win32/utils
+oryti/rendering/dx                      rendering/dx
+oryti/windowing/win10                   windowing/win10

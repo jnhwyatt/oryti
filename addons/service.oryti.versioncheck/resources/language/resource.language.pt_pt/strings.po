@@ -1,0 +1,137 @@
+# Oryti Media Center language file
+# Addon Name: Version Check
+# Addon id: service.oryti.versioncheck
+# Addon Provider: Team Oryti
+msgid ""
+msgstr ""
+"Project-Id-Version: ORYTI Addons\n"
+"Report-Msgid-Bugs-To: translations@oryti.tv\n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2021-10-25 10:08+0000\n"
+"Last-Translator: Christian Gade <gade@oryti.tv>\n"
+"Language-Team: Portuguese (Portugal) <https://oryti.weblate.cloud/projects/oryti-core/service-oryti-versioncheck/pt_pt/>\n"
+"Language: pt_pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Weblate 4.8\n"
+
+msgctxt "Addon Summary"
+msgid "Oryti Version Check checks if you are running latest released version."
+msgstr "O Oryti Version Check verifica se a sua versão de lançamento do Oryti está actualizada."
+
+msgctxt "Addon Description"
+msgid "Oryti Version Check only supports a number of platforms/distros as releases may differ between them. For more information visit the oryti.tv website."
+msgstr "O Oryti Version Check suporta apenas algumas plataformas/distribuições, porque os lançamentos podem não ser sempre idênticos. Para mais informação, visite o site oryti.tv."
+
+msgctxt "Addon Disclaimer"
+msgid "Feel free to use this script. For information visit oryti.tv"
+msgstr "Esteja à vontade para usar este script. Para mais informação, visite oryti.tv."
+
+msgctxt "#32001"
+msgid "We would like to recommend you to upgrade."
+msgstr "Gostaríamos de lhe recomendar que actualizasse o Oryti."
+
+msgctxt "#32002"
+msgid "Visit Oryti.tv for more information."
+msgstr "Visite oryti.tv para mais informação."
+
+msgctxt "#32009"
+msgid "Would you like to remove this reminder?"
+msgstr "Gostaria de anular este lembrete?"
+
+msgctxt "#32010"
+msgid "You can enable/disable it through add-on settings."
+msgstr "Pode activá-lo/desactivá-lo através das definições de addon."
+
+msgctxt "#32011"
+msgid "Use your package manager(apt) to upgrade."
+msgstr "Use o gestor de pacotes(apt) para actualizar."
+
+msgctxt "#32012"
+msgid "A new version is available, do you want to upgrade now?"
+msgstr "Uma nova versão está disponível, deseja actualizar agora?"
+
+msgctxt "#32013"
+msgid "Upgrade successful"
+msgstr "A actualização foi concluída"
+
+msgctxt "#32014"
+msgid "Do you want to restart Oryti to finish the upgrade?"
+msgstr "Deseja reiniciar o Oryti para concluir a actualização?"
+
+msgctxt "#32015"
+msgid "Do you want to check the repository for a new version?"
+msgstr "Deseja procurar por uma nova versão no repositório?"
+
+msgctxt "#32016"
+msgid "There is a newer stable Oryti version available."
+msgstr "Está disponível uma versão mais recente do Oryti."
+
+msgctxt "#32020"
+msgid "General"
+msgstr "Geral"
+
+msgctxt "#32021"
+msgid "Enable Oryti version check?"
+msgstr "Activar verificação de versão do Oryti?"
+
+msgctxt "#32022"
+msgid "Please enter your password"
+msgstr "Por favor, introduza a sua palavra-passe"
+
+msgctxt "#32023"
+msgid "Linux: Upgrade complete system"
+msgstr "Linux: Actualização completa do sistema"
+
+msgctxt "#32024"
+msgid "Linux: Upgrade using apt"
+msgstr "Linux: Actualizar com apt"
+
+#. Used in OK dialog
+msgctxt "#32030"
+msgid "A new stable version of Oryti is available."
+msgstr "Está disponível uma nova versão do Oryti."
+
+#. Direct people to the website. Used in OK dialog
+msgctxt "#32031"
+msgid "Visit http://oryti.tv for more information."
+msgstr "Visite http://oryti.tv para mais informação."
+
+#. Used in OK dialog
+msgctxt "#32032"
+msgid "A new stable version of Oryti is available."
+msgstr "Está disponível uma nova versão do Oryti."
+
+#. Direct people to the website. Used in OK dialog
+msgctxt "#32033"
+msgid "Visit http://oryti.tv for more information."
+msgstr "Visite http://oryti.tv para mais informação."
+
+#. For example: "You are using 13.1 prealpha while 13.2 stable is available"
+msgctxt "#32034"
+msgid "Using %s while %s is available."
+msgstr "Possuis a %s embora esteja disponível a %s."
+
+#. Used in OK dialog
+msgctxt "#32035"
+msgid "It is recommended that you upgrade to a newer version."
+msgstr "Recomenda-se que actualize para uma versão mais recente."
+
+# empty strings from id 32036 to 32039
+msgctxt "#32040"
+msgid "Your version %s of the Python cryptography module is too old. You need at least version 1.7."
+msgstr ""
+
+msgctxt "#32041"
+msgid "Please upgrade your operating system."
+msgstr ""
+
+msgctxt "#32042"
+msgid "For more information, see https://oryti.wiki/view/Linux"
+msgstr ""
+
+#~ msgctxt "#32035"
+#~ msgid "It is recommended that you to upgrade to a newer version."
+#~ msgstr "Recomenda-se que actualize para uma versão mais recente."

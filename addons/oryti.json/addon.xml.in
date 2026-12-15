@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="oryti.json" version="@JSONRPC_VERSION@" provider-name="Team ORYTI">
+  <backwards-compatibility abi="6.0.0"/>
+  <requires>
+    <import addon="oryti.core" version="0.1.0"/>
+  </requires>
+</addon>

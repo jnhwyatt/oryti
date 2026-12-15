@@ -1,0 +1,3 @@
+LICENSE.md
+privacy-policy.txt
+oryti/platform/darwin/Credits.html

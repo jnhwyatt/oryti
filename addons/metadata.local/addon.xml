@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="metadata.local"
+       name="Local information only"
+       version="1.0.1"
+       provider-name="Team Oryti">
+  <requires>
+    <import addon="oryti.metadata" version="1.0"/>
+  </requires>
+  <extension point="oryti.metadata.scraper.albums"
+             language="multi"
+             library="local.xml"/>
+  <extension point="oryti.metadata.scraper.artists"
+             language="multi"
+             library="local.xml"/>
+  <extension point="oryti.metadata.scraper.musicvideos"
+             language="multi"
+             library="local.xml"/>
+  <extension point="oryti.metadata.scraper.tvshows"
+             language="multi"
+             library="local.xml"/>
+  <extension point="oryti.metadata.scraper.movies"
+             language="multi"
+             library="local.xml"/>
+  <extension point="oryti.addon.metadata">
+    <summary lang="en_GB">Local Information only pseudo-scraper</summary>
+    <description lang="en_GB">Use local information only</description>
+    <platform>all</platform>
+    <license>GPL-2.0-only</license>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>

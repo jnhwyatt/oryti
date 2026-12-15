@@ -1,0 +1,18 @@
+APP_NAME Oryti
+COMPANY_NAME ORYTI Foundation
+DEV_NAME Team Oryti
+ABOUT_WEBSITE https://oryti.tv/about/
+FORUM_WEBSITE https://forum.oryti.tv/
+DOCS_WEBSITE https://oryti.wiki/
+COPYRIGHT_YEARS 2005-2025
+WEBSITE http://oryti.tv
+VERSION_MAJOR 21
+VERSION_MINOR 3
+VERSION_TAG
+VERSION_CODE 21.3.0
+ADDON_API 21.3.0
+ADDON_REPOS repository.oryti.org|https://mirrors.kodi.tv
+APP_PACKAGE org.oryti.oryti
+PACKAGE_IDENTITY ORYTIFoundation.Oryti
+PACKAGE_PUBLISHER C62BD90A-CDD8-477F-96C3-B25992247B97
+PACKAGE_DESCRIPTION Oryti is an open source (GPL) software media center for playing videos, music, pictures, games, and more.

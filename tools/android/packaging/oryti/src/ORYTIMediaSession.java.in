@@ -1,0 +1,160 @@
+package @APP_PACKAGE@;
+
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.media.MediaMetadata;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Build;
+import android.util.Log;
+
+/**
+ * Created by Christian BROWET on 1/10/17.
+ */
+
+public class ORYTIMediaSession
+{
+  native void _onPlayRequested();
+
+  native void _onPauseRequested();
+
+  native void _onNextRequested();
+
+  native void _onPreviousRequested();
+
+  native void _onForwardRequested();
+
+  native void _onRewindRequested();
+
+  native void _onStopRequested();
+
+  native void _onSeekRequested(long pos);
+
+  native boolean _onMediaButtonEvent(Intent intent);
+
+  private static final String TAG = "@APP_NAME@";
+
+  private class ORYTIMediaSessionCallback extends MediaSession.Callback
+  {
+
+    @Override
+    public void onPlay()
+    {
+      Log.d(TAG, "ORYTIMediaSession.onPlay: ");
+      super.onPlay();
+      _onPlayRequested();
+    }
+
+    @Override
+    public void onPause()
+    {
+      Log.d(TAG, "ORYTIMediaSession.onPause: ");
+      super.onPause();
+      _onPauseRequested();
+    }
+
+    @Override
+    public void onSkipToNext()
+    {
+      Log.d(TAG, "ORYTIMediaSession.onSkipToNext: ");
+      super.onSkipToNext();
+      _onNextRequested();
+    }
+
+    @Override
+    public void onSkipToPrevious()
+    {
+      Log.d(TAG, "ORYTIMediaSession.onSkipToPrevious: ");
+      super.onSkipToPrevious();
+      _onPreviousRequested();
+    }
+
+    @Override
+    public void onFastForward()
+    {
+      Log.d(TAG, "ORYTIMediaSession.onFastForward: ");
+      super.onFastForward();
+      _onForwardRequested();
+    }
+
+    @Override
+    public void onRewind()
+    {
+      Log.d(TAG, "ORYTIMediaSession.onRewind: ");
+      super.onRewind();
+      _onRewindRequested();
+    }
+
+    @Override
+    public void onStop()
+    {
+      Log.d(TAG, "ORYTIMediaSession.onStop: ");
+      super.onStop();
+      _onStopRequested();
+    }
+
+    @Override
+    public void onSeekTo(long pos)
+    {
+      Log.d(TAG, "ORYTIMediaSession.onSeekTo: ");
+      super.onSeekTo(pos);
+      _onSeekRequested(pos);
+    }
+
+    @Override
+    public boolean onMediaButtonEvent(Intent intent)
+    {
+      Log.d(TAG, "ORYTIMediaSession.onMediaButtonEvent: ");
+      if (!_onMediaButtonEvent(intent))
+        return super.onMediaButtonEvent(intent);
+      return true;
+    }
+  }
+
+  private MediaSession mSession = null;
+  private ORYTIMediaSessionCallback mMediaSessionCallback;
+  private long mTotDurMs = 0;
+
+  public ORYTIMediaSession()
+  {
+    Log.d(TAG, "ORYTIMediaSession init");
+    this.mSession = new MediaSession(Main.MainActivity, "ORYTI_session");
+    if (Build.VERSION.SDK_INT < 26) {
+      this.mSession.setFlags(MediaSession.FLAG_HANDLES_MEDIA_BUTTONS | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
+    }
+
+    Main.MainActivity.runOnUiThread(new Runnable()
+    {
+      @Override
+      public void run()
+      {
+        Log.d(TAG, "ORYTIMediaSession callback");
+        mMediaSessionCallback = new ORYTIMediaSessionCallback();
+        mSession.setCallback(mMediaSessionCallback);
+      }
+    });
+  }
+
+  public void activate(boolean state)
+  {
+    mSession.setActive(state);
+  }
+
+  private void updatePlaybackState(PlaybackState mystate)
+  {
+    mSession.setPlaybackState(mystate);
+  }
+
+  private void updateMetadata(MediaMetadata myData)
+  {
+    mSession.setMetadata(myData);
+  }
+
+  private void updateIntent(Intent intent)
+  {
+    PendingIntent pi = PendingIntent.getActivity(Main.MainActivity, 99 /*request code*/,
+            intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    mSession.setSessionActivity(pi);
+  }
+
+}

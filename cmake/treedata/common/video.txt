@@ -1,0 +1,6 @@
+oryti/video           video
+oryti/video/dialogs   video/dialogs
+oryti/video/guilib    video/guilib
+oryti/video/jobs      video/jobs
+oryti/video/tags      video/tags
+oryti/video/windows   video/windows

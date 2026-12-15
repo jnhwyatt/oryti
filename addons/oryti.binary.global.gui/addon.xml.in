@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="oryti.binary.global.gui" version="@ADDON_GLOBAL_VERSION_GUI@" provider-name="Team Oryti">
+  <backwards-compatibility abi="@ADDON_GLOBAL_VERSION_GUI_MIN@"/>
+  <requires>
+    <import addon="oryti.core" version="0.1.0"/>
+  </requires>
+</addon>

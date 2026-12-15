@@ -1,0 +1,4 @@
+oryti/interfaces/legacy interfaces/legacy # PYTHON
+oryti/interfaces/legacy/wsgi interfaces/legacy/wsgi # PYTHON
+oryti/interfaces/python interfaces/python # PYTHON
+oryti/interfaces/swig swig # PYTHON

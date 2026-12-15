@@ -1,0 +1,4 @@
+oryti/settings         settings
+oryti/settings/dialogs settings/dialogs
+oryti/settings/lib     settings/lib
+oryti/settings/windows settings/windows

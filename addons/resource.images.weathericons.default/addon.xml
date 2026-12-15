@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="resource.images.weathericons.default"
+       name="Weather Icons - Default"
+       version="1.1.9"
+       provider-name="Team Oryti">
+  <requires>
+    <import addon="oryti.resource" version="1.0.0"/>
+  </requires>
+  <extension point="oryti.resource.images"
+             type="weather" />
+  <extension point="oryti.addon.metadata">
+    <summary lang="en">Default Weather Icons</summary>
+    <description lang="en">Default set of Weather Icons shipped with Oryti</description>
+    <platform>all</platform>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>

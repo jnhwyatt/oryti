@@ -1,0 +1,373 @@
+/*
+ *  SDL - Simple DirectMedia Layer
+ *  Copyright (C) 1997-2009 Sam Lantinga
+ *
+ *  SPDX-License-Identifier: LGPL-2.1-or-later
+ *  See LICENSES/README.md for more information.
+ *
+ *  Sam Lantinga
+ *  slouken@libsdl.org
+ */
+
+#pragma once
+
+/// \ingroup keyboard
+/// \{
+
+// The ORYTI_keysym identifies a physical key on the keyboard i.e. it is
+// analogous to a scan code but is hardware independent.
+// These values are based on the SDL_keysym standards, see:
+//
+//   http://www.libsdl.org/tmp/SDL-1.3-docs/SDL__keysym_8h.html
+//
+// On SDL_KEYDOWN messages the keysym.sym will be one of these values.
+//
+// On OSs that don't support SDL (i.e. Windows) the OS dependent key
+// handling code converts keypresses to an ORYTI_keysym value.
+
+enum ORYTIKey
+{
+  // The keyboard syms have been cleverly chosen to map to ASCII
+  ORYTIK_UNKNOWN = 0x00,
+  ORYTIK_FIRST = 0x00,
+  ORYTIK_CTRLF = 0x06,
+  ORYTIK_BACKSPACE = 0x08,
+  ORYTIK_TAB = 0x09,
+  ORYTIK_CLEAR = 0x0C,
+  ORYTIK_RETURN = 0x0D,
+  ORYTIK_PAUSE = 0x13,
+  ORYTIK_ESCAPE = 0x1B,
+  ORYTIK_SPACE = 0x20,
+  ORYTIK_EXCLAIM = 0x21,
+  ORYTIK_QUOTEDBL = 0x22,
+  ORYTIK_HASH = 0x23,
+  ORYTIK_DOLLAR = 0x24,
+  ORYTIK_PERCENT = 0x25,
+  ORYTIK_AMPERSAND = 0x26,
+  ORYTIK_QUOTE = 0x27,
+  ORYTIK_LEFTPAREN = 0x28,
+  ORYTIK_RIGHTPAREN = 0x29,
+  ORYTIK_ASTERISK = 0x2A,
+  ORYTIK_PLUS = 0x2B,
+  ORYTIK_COMMA = 0x2C,
+  ORYTIK_MINUS = 0x2D,
+  ORYTIK_PERIOD = 0x2E,
+  ORYTIK_SLASH = 0x2F,
+  ORYTIK_0 = 0x30,
+  ORYTIK_1 = 0x31,
+  ORYTIK_2 = 0x32,
+  ORYTIK_3 = 0x33,
+  ORYTIK_4 = 0x34,
+  ORYTIK_5 = 0x35,
+  ORYTIK_6 = 0x36,
+  ORYTIK_7 = 0x37,
+  ORYTIK_8 = 0x38,
+  ORYTIK_9 = 0x39,
+  ORYTIK_COLON = 0x3A,
+  ORYTIK_SEMICOLON = 0x3B,
+  ORYTIK_LESS = 0x3C,
+  ORYTIK_EQUALS = 0x3D,
+  ORYTIK_GREATER = 0x3E,
+  ORYTIK_QUESTION = 0x3F,
+  ORYTIK_AT = 0x40,
+  // Skip uppercase letters
+  ORYTIK_LEFTBRACKET = 0x5B,
+  ORYTIK_BACKSLASH = 0x5C,
+  ORYTIK_RIGHTBRACKET = 0x5D,
+  ORYTIK_CARET = 0x5E,
+  ORYTIK_UNDERSCORE = 0x5F,
+  ORYTIK_BACKQUOTE = 0x60,
+  ORYTIK_a = 0x61,
+  ORYTIK_b = 0x62,
+  ORYTIK_c = 0x63,
+  ORYTIK_d = 0x64,
+  ORYTIK_e = 0x65,
+  ORYTIK_f = 0x66,
+  ORYTIK_g = 0x67,
+  ORYTIK_h = 0x68,
+  ORYTIK_i = 0x69,
+  ORYTIK_j = 0x6A,
+  ORYTIK_k = 0x6B,
+  ORYTIK_l = 0x6C,
+  ORYTIK_m = 0x6D,
+  ORYTIK_n = 0x6E,
+  ORYTIK_o = 0x6F,
+  ORYTIK_p = 0x70,
+  ORYTIK_q = 0x71,
+  ORYTIK_r = 0x72,
+  ORYTIK_s = 0x73,
+  ORYTIK_t = 0x74,
+  ORYTIK_u = 0x75,
+  ORYTIK_v = 0x76,
+  ORYTIK_w = 0x77,
+  ORYTIK_x = 0x78,
+  ORYTIK_y = 0x79,
+  ORYTIK_z = 0x7A,
+  ORYTIK_LEFTBRACE = 0x7b,
+  ORYTIK_PIPE = 0x7C,
+  ORYTIK_RIGHTBRACE = 0x7D,
+  ORYTIK_TILDE = 0x7E,
+  ORYTIK_DELETE = 0x7F,
+  // End of ASCII mapped keysyms
+
+  // Multimedia keys
+  // These are the Windows VK_ codes. SDL doesn't define codes for
+  // these keys.
+  ORYTIK_BROWSER_BACK = 0xA6,
+  ORYTIK_BROWSER_FORWARD = 0xA7,
+  ORYTIK_BROWSER_REFRESH = 0xA8,
+  ORYTIK_BROWSER_STOP = 0xA9,
+  ORYTIK_BROWSER_SEARCH = 0xAA,
+  ORYTIK_BROWSER_FAVORITES = 0xAB,
+  ORYTIK_BROWSER_HOME = 0xAC,
+  ORYTIK_VOLUME_MUTE = 0xAD,
+  ORYTIK_VOLUME_DOWN = 0xAE,
+  ORYTIK_VOLUME_UP = 0xAF,
+  ORYTIK_MEDIA_NEXT_TRACK = 0xB0,
+  ORYTIK_MEDIA_PREV_TRACK = 0xB1,
+  ORYTIK_MEDIA_STOP = 0xB2,
+  ORYTIK_MEDIA_PLAY_PAUSE = 0xB3,
+  ORYTIK_LAUNCH_MAIL = 0xB4,
+  ORYTIK_LAUNCH_MEDIA_SELECT = 0xB5,
+  ORYTIK_LAUNCH_APP1 = 0xB6,
+  ORYTIK_LAUNCH_APP2 = 0xB7,
+  ORYTIK_LAUNCH_FILE_BROWSER = 0xB8,
+  ORYTIK_LAUNCH_MEDIA_CENTER = 0xB9,
+  ORYTIK_MEDIA_REWIND = 0xBA,
+  ORYTIK_MEDIA_FASTFORWARD = 0xBB,
+
+  // This key is not present on standard US keyboard layouts. For European
+  // layouts it's usually located to the right of left-shift key, with '\' as
+  // its main function.
+  ORYTIK_OEM_102 = 0xE2,
+
+  // Numeric keypad
+  ORYTIK_KP0 = 0x100,
+  ORYTIK_KP1 = 0x101,
+  ORYTIK_KP2 = 0x102,
+  ORYTIK_KP3 = 0x103,
+  ORYTIK_KP4 = 0x104,
+  ORYTIK_KP5 = 0x105,
+  ORYTIK_KP6 = 0x106,
+  ORYTIK_KP7 = 0x107,
+  ORYTIK_KP8 = 0x108,
+  ORYTIK_KP9 = 0x109,
+  ORYTIK_KP_PERIOD = 0x10A,
+  ORYTIK_KP_DIVIDE = 0x10B,
+  ORYTIK_KP_MULTIPLY = 0x10C,
+  ORYTIK_KP_MINUS = 0x10D,
+  ORYTIK_KP_PLUS = 0x10E,
+  ORYTIK_KP_ENTER = 0x10F,
+  ORYTIK_KP_EQUALS = 0x110,
+
+  // Arrows + Home/End pad
+  ORYTIK_UP = 0x111,
+  ORYTIK_DOWN = 0x112,
+  ORYTIK_RIGHT = 0x113,
+  ORYTIK_LEFT = 0x114,
+  ORYTIK_INSERT = 0x115,
+  ORYTIK_HOME = 0x116,
+  ORYTIK_END = 0x117,
+  ORYTIK_PAGEUP = 0x118,
+  ORYTIK_PAGEDOWN = 0x119,
+
+  // Function keys
+  ORYTIK_F1 = 0x11A,
+  ORYTIK_F2 = 0x11B,
+  ORYTIK_F3 = 0x11C,
+  ORYTIK_F4 = 0x11D,
+  ORYTIK_F5 = 0x11E,
+  ORYTIK_F6 = 0x11F,
+  ORYTIK_F7 = 0x120,
+  ORYTIK_F8 = 0x121,
+  ORYTIK_F9 = 0x122,
+  ORYTIK_F10 = 0x123,
+  ORYTIK_F11 = 0x124,
+  ORYTIK_F12 = 0x125,
+  ORYTIK_F13 = 0x126,
+  ORYTIK_F14 = 0x127,
+  ORYTIK_F15 = 0x128,
+
+  // Key state modifier keys
+  ORYTIK_NUMLOCK = 0x12C,
+  ORYTIK_CAPSLOCK = 0x12D,
+  ORYTIK_SCROLLOCK = 0x12E,
+  ORYTIK_RSHIFT = 0x12F,
+  ORYTIK_LSHIFT = 0x130,
+  ORYTIK_RCTRL = 0x131,
+  ORYTIK_LCTRL = 0x132,
+  ORYTIK_RALT = 0x133,
+  ORYTIK_LALT = 0x134,
+  ORYTIK_RMETA = 0x135,
+  ORYTIK_LMETA = 0x136,
+  ORYTIK_LSUPER = 0x137, // Left "Windows" key
+  ORYTIK_RSUPER = 0x138, // Right "Windows" key
+  ORYTIK_MODE = 0x139, // "Alt Gr" key
+  ORYTIK_COMPOSE = 0x13A, // Multi-key compose key
+
+  // Miscellaneous function keys
+  ORYTIK_HELP = 0x13B,
+  ORYTIK_PRINT = 0x13C,
+  ORYTIK_SYSREQ = 0x13D,
+  ORYTIK_BREAK = 0x13E,
+  ORYTIK_MENU = 0x13F,
+  ORYTIK_POWER = 0x140, // Power Macintosh power key
+  ORYTIK_EURO = 0x141, // Some european keyboards
+  ORYTIK_UNDO = 0x142, // Atari keyboard has Undo
+  ORYTIK_SLEEP = 0x143, // Sleep button on Nyxboard remote (and others?)
+  ORYTIK_GUIDE = 0x144,
+  ORYTIK_SETTINGS = 0x145,
+  ORYTIK_INFO = 0x146,
+  ORYTIK_RED = 0x147,
+  ORYTIK_GREEN = 0x148,
+  ORYTIK_YELLOW = 0x149,
+  ORYTIK_BLUE = 0x14a,
+  ORYTIK_ZOOM = 0x14b,
+  ORYTIK_TEXT = 0x14c,
+  ORYTIK_FAVORITES = 0x14d,
+  ORYTIK_HOMEPAGE = 0x14e,
+  ORYTIK_CONFIG = 0x14f,
+  ORYTIK_EPG = 0x150,
+
+  // Add any other keys here
+
+  /* Dead keys */
+  ORYTIK_GRAVE = 0x0060,
+  ORYTIK_ACUTE = 0x00B4,
+  ORYTIK_CIRCUMFLEX = 0x005E,
+  ORYTIK_PERISPOMENI = 0x1FC0,
+  ORYTIK_MACRON = 0x00AF,
+  ORYTIK_BREVE = 0x02D8,
+  ORYTIK_ABOVEDOT = 0x02D9,
+  ORYTIK_DIAERESIS = 0x00A8,
+  ORYTIK_ABOVERING = 0x02DA,
+  ORYTIK_DOUBLEACUTE = 0x030B,
+  ORYTIK_CARON = 0x030C,
+  ORYTIK_CEDILLA = 0x0327,
+  ORYTIK_OGONEK = 0x0328,
+  ORYTIK_IOTA = 0x0345,
+  ORYTIK_VOICESOUND = 0x3099,
+  ORYTIK_SEMIVOICESOUND = 0x309A,
+  ORYTIK_BELOWDOT = 0x0323,
+  ORYTIK_HOOK = 0x0309,
+  ORYTIK_HORN = 0x031B,
+  ORYTIK_STROKE = 0x0335,
+  ORYTIK_ABOVECOMMA = 0x0313,
+  ORYTIK_ABOVEREVERSEDCOMMA = 0x0314,
+  ORYTIK_DOUBLEGRAVE = 0x30F,
+  ORYTIK_BELOWRING = 0x325,
+  ORYTIK_BELOWMACRON = 0x331,
+  ORYTIK_BELOWCIRCUMFLEX = 0x32D,
+  ORYTIK_BELOWTILDE = 0x330,
+  ORYTIK_BELOWBREVE = 0x32e,
+  ORYTIK_BELOWDIAERESIS = 0x324,
+  ORYTIK_INVERTEDBREVE = 0x32f,
+  ORYTIK_BELOWCOMMA = 0x326,
+  ORYTIK_LOWLINE = 0x332,
+  ORYTIK_ABOVEVERTICALLINE = 0x30D,
+  ORYTIK_BELOWVERTICALLINE = 0x329,
+  ORYTIK_LONGSOLIDUSOVERLAY = 0x338,
+  ORYTIK_DEAD_A = 0x363,
+  ORYTIK_DEAD_E = 0x364,
+  ORYTIK_DEAD_I = 0x365,
+  ORYTIK_DEAD_O = 0x366,
+  ORYTIK_DEAD_U = 0x367,
+  ORYTIK_SCHWA = 0x1DEA,
+
+  /* Media keys */
+  ORYTIK_STOP = 337,
+  ORYTIK_RECORD = 338,
+  ORYTIK_REWIND = 339,
+  ORYTIK_PHONE = 340,
+  ORYTIK_PLAY = 341,
+  ORYTIK_SHUFFLE = 342,
+  ORYTIK_FASTFORWARD = 343,
+  ORYTIK_EJECT = 344,
+
+  /*
+   * Extended keypad key symbols for Num Lock state-specific behaviors
+   *
+   * These key symbols address the dual behavior of the numeric keypad's keys,
+   * observed within the context of the Linux platform, using the XKB common
+   * library.
+   *
+   * Depending on the Num Lock state — enabled or disabled — the key on the
+   * numeric keypad emits different keycodes.
+   */
+  ORYTIK_XKB_KP_HOME = 0xFF95, // ORYTIK_KP7
+  ORYTIK_XKB_KP_LEFT = 0xFF96, // ORYTIK_KP4
+  ORYTIK_XKB_KP_UP = 0xFF97, // ORYTIK_KP8
+  ORYTIK_XKB_KP_RIGHT = 0xFF98, // ORYTIK_KP6
+  ORYTIK_XKB_KP_DOWN = 0xFF99, // ORYTIK_KP2
+  ORYTIK_XKB_KP_PAGE_UP = 0xFF9A, // ORYTIK_KP9
+  ORYTIK_XKB_KP_PAGE_DOWN = 0xFF9B, // ORYTIK_KP3
+  ORYTIK_XKB_KP_END = 0xFF9C, // ORYTIK_KP1
+  ORYTIK_XKB_KP_BEGIN = 0xFF9D, // ORYTIK_KP5
+  ORYTIK_XKB_KP_INSERT = 0xFF9E, // ORYTIK_KP0
+  ORYTIK_XKB_KP_DELETE = 0xFF9F, // ORYTIK_KP_PERIOD
+
+  ORYTIK_XKB_KP_DECIMAL = 0xFFAE, // ORYTIK_KP_PERIOD
+  ORYTIK_XKB_KP0 = 0xFFB0, // ORYTIK_KP0
+  ORYTIK_XKB_KP1 = 0xFFB1, // ORYTIK_KP1
+  ORYTIK_XKB_KP2 = 0xFFB2, // ORYTIK_KP2
+  ORYTIK_XKB_KP3 = 0xFFB3, // ORYTIK_KP3
+  ORYTIK_XKB_KP4 = 0xFFB4, // ORYTIK_KP4
+  ORYTIK_XKB_KP5 = 0xFFB5, // ORYTIK_KP5
+  ORYTIK_XKB_KP6 = 0xFFB6, // ORYTIK_KP6
+  ORYTIK_XKB_KP7 = 0xFFB7, // ORYTIK_KP7
+  ORYTIK_XKB_KP8 = 0xFFB8, // ORYTIK_KP8
+  ORYTIK_XKB_KP9 = 0xFFB9, // ORYTIK_KP9
+
+  /*
+   * Extended keypad key symbols for Num Lock state-independent behaviors
+   *
+   * These key symbols address the behavior of the numeric keypad's keys,
+   * observed within the context of the Linux platform, using the XKB common
+   * library.
+   *
+   * The keycodes emitted by these keys are independent of the Num Lock state.
+   */
+  ORYTIK_XKB_KP_SPACE = 0xFF80,
+  ORYTIK_XKB_KP_TAB = 0xFF89,
+  ORYTIK_XKB_KP_ENTER = 0xFF8D, // ORYTIK_KP_ENTER
+  ORYTIK_XKB_KP_F1 = 0xFF91,
+  ORYTIK_XKB_KP_F2 = 0xFF92,
+  ORYTIK_XKB_KP_F3 = 0xFF93,
+  ORYTIK_XKB_KP_F4 = 0xFF94,
+  ORYTIK_XKB_KP_EQUALS = 0xFFBD, // ORYTIK_KP_EQUALS
+  ORYTIK_XKB_KP_MULTIPLY = 0xFFAA, // ORYTIK_KP_MULTIPLY
+  ORYTIK_XKB_KP_ADD = 0xFFAB, // ORYTIK_KP_PLUS
+  ORYTIK_XKB_KP_SEPARATOR = 0xFFAC,
+  ORYTIK_XKB_KP_SUBTRACT = 0xFFAD, // ORYTIK_KP_MINUS
+  ORYTIK_XKB_KP_DIVIDE = 0xFFAF, // ORYTIK_KP_DIVIDE
+
+  ORYTIK_LAST
+};
+
+// Enumeration of valid key mods (possibly OR'd together)
+enum ORYTIMod
+{
+  ORYTIKMOD_NONE = 0x0000,
+  ORYTIKMOD_LSHIFT = 0x0001,
+  ORYTIKMOD_RSHIFT = 0x0002,
+  ORYTIKMOD_LSUPER = 0x0010,
+  ORYTIKMOD_RSUPER = 0x0020,
+  ORYTIKMOD_LCTRL = 0x0040,
+  ORYTIKMOD_RCTRL = 0x0080,
+  ORYTIKMOD_LALT = 0x0100,
+  ORYTIKMOD_RALT = 0x0200,
+  ORYTIKMOD_LMETA = 0x0400,
+  ORYTIKMOD_RMETA = 0x0800,
+  ORYTIKMOD_NUM = 0x1000,
+  ORYTIKMOD_CAPS = 0x2000,
+  ORYTIKMOD_MODE = 0x4000,
+  ORYTIKMOD_RESERVED = 0x8000
+};
+
+#define ORYTIKMOD_CTRL (ORYTIKMOD_LCTRL | ORYTIKMOD_RCTRL)
+#define ORYTIKMOD_SHIFT (ORYTIKMOD_LSHIFT | ORYTIKMOD_RSHIFT)
+#define ORYTIKMOD_ALT (ORYTIKMOD_LALT | ORYTIKMOD_RALT)
+#define ORYTIKMOD_META (ORYTIKMOD_LMETA | ORYTIKMOD_RMETA)
+#define ORYTIKMOD_SUPER (ORYTIKMOD_LSUPER | ORYTIKMOD_RSUPER)
+
+/// \}

@@ -1,0 +1,6 @@
+oryti/platform/common/speech           platform/common/speech
+oryti/platform/darwin/tvos             platform/tvos
+oryti/platform/darwin/tvos/filesystem  platform/darwin/tvos/filesystem
+oryti/platform/darwin/tvos/input       platform/darwin/tvos/input
+oryti/platform/darwin/tvos/powermanagement   platform/darwin/tvos/powermanagement
+oryti/windowing/tvos                   windowing/tvos

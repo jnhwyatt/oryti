@@ -1,0 +1,30 @@
+# Oryti Media Center language file
+# Addon Name: Oryti Add-on repository
+# Addon id: repository.oryti.org
+# Addon Provider: Team Oryti
+msgid ""
+msgstr ""
+"Project-Id-Version: ORYTI Main\n"
+"Report-Msgid-Bugs-To: translations@oryti.tv\n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2023-03-27 15:08+0000\n"
+"Last-Translator: Christian Gade <gade@oryti.tv>\n"
+"Language-Team: Belarusian <https://oryti.weblate.cloud/projects/oryti-core/repository-oryti-org/be_by/>\n"
+"Language: be_by\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 4.15.2\n"
+
+msgctxt "Addon Summary"
+msgid "Install Add-ons from Oryti.tv"
+msgstr "Усталяваць дапаўненне з Oryti.tv"
+
+msgctxt "Addon Description"
+msgid "Download and install add-ons from the Official Oryti.tv add-on repository.[CR]  By using the official Repository you will be able to take advantage of our extensive file mirror service to help get you faster downloads from a region close to you.[CR]  All add-ons on this repository have under gone basic testing, if you find a broken or not working add-on please report it to Team Oryti so we can take any action needed."
+msgstr "Спампаваць і ўсталяваць дапаўненне з афіцыйнага рэпазіторыя Oryti.tv . [CR] Пры выкарыстанні афіцыйнага рэпазіторыя вы зможаце выкарыстаць нашу службу люстэрак, каб у вас была больш вышэйшая хуткасць спампоўвання з рэгіёна, бліжэйшага да вас. [CR] Усе дапаўненні ў гэтым рэпазіторыя былі пратэставаныя. Калі вы выявілі пашкоджанае дапаўненне, ці дапаўненне, якое не працуе, калі ласка, паведаміце пра гэта камандзе Oryti, каб мы маглі гэта выправіць."
+
+msgctxt "Addon Disclaimer"
+msgid "Team Oryti did not make all the add-ons on this repository and are not responsible for their content"
+msgstr "Каманда Oryti не распрацоўвае усё дапаўненні з гэтага рэпазіторыя і не нясе адказнасці за іх змесціва"

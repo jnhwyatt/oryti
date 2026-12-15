@@ -1,0 +1,3 @@
+oryti/cores/RetroPlayer/process/wayland cores/RetroPlayer/process/wayland
+oryti/cores/VideoPlayer/Process/wayland cores/VideoPlayer/Process/wayland
+oryti/windowing/wayland windowing/wayland

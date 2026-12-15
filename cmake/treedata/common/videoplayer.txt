@@ -1,0 +1,14 @@
+oryti/cores/VideoPlayer                             cores/VideoPlayer
+oryti/cores/VideoPlayer/Buffers                     cores/VideoPlayer/Buffers
+oryti/cores/VideoPlayer/DVDCodecs                   cores/VideoPlayer/codecs
+oryti/cores/VideoPlayer/DVDCodecs/Audio             cores/VideoPlayer/codecs/audio
+oryti/cores/VideoPlayer/DVDCodecs/Overlay           cores/VideoPlayer/codecs/overlay
+oryti/cores/VideoPlayer/DVDCodecs/Video             cores/VideoPlayer/codecs/video
+oryti/cores/VideoPlayer/DVDDemuxers                 cores/VideoPlayer/demuxers
+oryti/cores/VideoPlayer/DVDInputStreams             cores/VideoPlayer/inputstreams
+oryti/cores/VideoPlayer/DVDSubtitles                cores/VideoPlayer/subtitles
+oryti/cores/VideoPlayer/DVDSubtitles/webvtt         cores/VideoPlayer/subtitles/webvtt
+oryti/cores/VideoPlayer/Process                     cores/VideoPlayer/process
+oryti/cores/VideoPlayer/VideoRenderers              cores/VideoPlayer/videorenderers
+oryti/cores/VideoPlayer/VideoRenderers/HwDecRender  cores/VideoPlayer/videorenderers/hwdec
+oryti/cores/VideoPlayer/VideoRenderers/VideoShaders cores/VideoPlayer/videorenderers/shaders

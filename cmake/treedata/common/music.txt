@@ -1,0 +1,6 @@
+oryti/music             music
+oryti/music/dialogs     music/dialogs
+oryti/music/infoscanner music/infoscanner
+oryti/music/jobs        music/jobs
+oryti/music/tags        music/tags
+oryti/music/windows     music/windows

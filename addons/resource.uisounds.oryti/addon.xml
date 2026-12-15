@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="resource.uisounds.oryti" version="1.0.1" name="Oryti UI Sounds" provider-name="Team Oryti">
+  <requires>
+    <import addon="oryti.resource" version="1.0.0"/>
+  </requires>
+  <extension point="oryti.resource.uisounds"/>
+  <extension point="oryti.addon.metadata">
+    <summary lang="en">Oryti GUI sounds</summary>
+    <description lang="en">Oryti GUI sounds</description>
+    <platform>all</platform>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>

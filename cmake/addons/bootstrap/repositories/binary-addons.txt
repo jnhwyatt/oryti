@@ -1,0 +1,1 @@
+binary-addons https://github.com/oryti/repo-binary-addons.git Omega

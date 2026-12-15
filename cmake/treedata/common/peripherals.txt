@@ -1,0 +1,8 @@
+oryti/peripherals                peripherals
+oryti/peripherals/addons         peripherals/addons
+oryti/peripherals/bus            peripherals/bus
+oryti/peripherals/bus/virtual    peripherals/bus/virtual
+oryti/peripherals/devices        peripherals/devices
+oryti/peripherals/dialogs        peripherals/dialogs
+oryti/peripherals/events         peripherals/events
+oryti/peripherals/events/interfaces peripherals/events/interfaces

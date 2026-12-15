@@ -1,0 +1,17 @@
+oryti/input/touch                    input/touch
+oryti/input/touch/generic            input/touch/generic
+oryti/platform/common/speech         platform/common/speech
+oryti/platform/freebsd               platform/freebsd
+oryti/platform/freebsd/network       platform/freebsd/network
+oryti/platform/linux/input           platform/linux/input
+oryti/platform/linux/peripherals     platform/linux/peripherals
+oryti/platform/linux/powermanagement platform/linux/powermanagement
+oryti/platform/linux/sse4            platform/linux/sse4
+oryti/platform/linux/storage         platform/linux/storage
+oryti/platform/posix                 platform/posix
+oryti/platform/posix/filesystem      platform/posix/filesystem
+oryti/platform/posix/network         platform/posix/network
+oryti/platform/posix/storage/discs   platform/posix/storage/discs
+oryti/platform/posix/threads         platform/posix/threads
+oryti/platform/posix/utils           platform/posix/utils
+oryti/windowing/linux                windowing/linux

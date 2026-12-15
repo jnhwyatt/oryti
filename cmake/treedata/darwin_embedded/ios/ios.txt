@@ -1,0 +1,3 @@
+oryti/platform/darwin/ios              platform/ios
+oryti/platform/darwin/speech           platform/darwin/speech
+oryti/windowing/ios                    windowing/ios

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<service>
+  <short>Oryti JSON-RPC</short>
+  <description>Oryti is a free cross-platform media-player jukebox and entertainment hub.  Enable this option to remotely control Oryti via its JSON-RPC API.</description>
+  <port protocol="tcp" port="9090"/>
+</service>

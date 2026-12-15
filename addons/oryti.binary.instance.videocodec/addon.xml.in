@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="oryti.binary.instance.videocodec" version="@ADDON_INSTANCE_VERSION_VIDEOCODEC@" provider-name="Team Oryti">
+  <backwards-compatibility abi="@ADDON_INSTANCE_VERSION_VIDEOCODEC_MIN@"/>
+  <requires>
+    <import addon="oryti.core" version="0.1.0"/>
+  </requires>
+</addon>

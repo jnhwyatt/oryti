@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="oryti.binary.instance.vfs" version="@ADDON_INSTANCE_VERSION_VFS@" provider-name="Team Oryti">
+  <backwards-compatibility abi="@ADDON_INSTANCE_VERSION_VFS_MIN@"/>
+  <requires>
+    <import addon="oryti.core" version="0.1.0"/>
+  </requires>
+</addon>
