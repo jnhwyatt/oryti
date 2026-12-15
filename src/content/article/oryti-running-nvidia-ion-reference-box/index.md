@@ -1,0 +1,18 @@
+---
+title: "ORYTI running on nVidia ION reference box"
+date: 2009-05-22T04:00:00Z
+tags:
+  - Community
+  - Developer
+author: Team ORYTI
+---
+
+[nVidia](http://nvidia.com "nVidia") have been kind enough to loan one of our devs (motd2k) an [ION](https://www.nvidia.com/object/sff_ion.html "ION") reference box that we can use to showcase ORYTI at [Linuxtag](/oryti-will-have-a-booth-at-linuxtag-2009-in-berlin "Linuxtag 2009").
+
+[![](/images/blog/nvidia_ion.webp)](/images/blog/nvidia_ion.webp)
+
+It has what appears to be an Atom 230 processor, so compilation of ORYTI took just over an hour, but thanks to hardware accelerated video decoding, [performance while running ORYTI is awesome](https://www.youtube.com/watch?v=rv1Q_DWieAQ)
+
+[HTML1]
+
+More pics are available in the [forums](https://forum.oryti.tv/showthread.php?tid=51519), and if you want to see it in action, get to Linuxtag in Berlin, June 24-27.

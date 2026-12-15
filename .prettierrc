@@ -1,0 +1,9 @@
+{
+  "printWidth": 85,
+  "arrowParens": "avoid",
+  "semi": true,
+  "tabWidth": 2,
+  "plugins": [
+    "prettier-plugin-astro"
+  ]
+}

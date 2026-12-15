@@ -1,0 +1,120 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getPlatformDisplayName } from "../../../utils/downloads";
+
+export async function getStaticPaths() {
+  const distributions = await getCollection("distributions");
+  const slugify = (await import("slugify")).default;
+  return distributions.map(entry => ({
+    params: {
+      platform: slugify((entry.data as any).name, {
+        lower: true,
+        remove: /[^\w\s$*_+~.()'"!\-@]+/g,
+      }),
+    },
+  }));
+}
+
+const { platform } = Astro.params;
+const platformName = getPlatformDisplayName(platform);
+const howToUrl = `/download/${platform}`;
+---
+
+<BaseLayout
+  title={`Download Oryti for ${platformName}`}
+  breadcrumbs={`${platformName} Download | Downloads`}
+>
+  <section class="grid grid-cols-1 gap-8 2xl:grid-cols-[minmax(0,1fr)_360px]">
+    <div class="space-y-6">
+      <div class="rounded-lg border border-oryti/15 bg-oryti-surface-light p-6">
+        <p
+          class="font-display text-sm font-semibold uppercase tracking-wide text-oryti"
+        >
+          Download
+        </p>
+        <h1
+          id="download-title"
+          class="mt-2 break-words font-display text-2xl font-bold text-oryti-darker sm:text-3xl"
+        >
+          Download Oryti for {platformName}
+        </h1>
+        <p
+          id="download-copy"
+          class="mt-3 max-w-2xl text-base text-gray-700 sm:text-lg"
+        >
+          Oryti downloads come from official Oryti mirrors.
+        </p>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <a
+            id="download-link"
+            class="inline-flex items-center justify-center rounded-lg bg-oryti-darker px-4 py-3 font-display text-sm font-semibold text-white transition hover:bg-oryti sm:px-5 sm:text-base"
+            href="/download"
+            rel="nofollow"
+          >
+            Choose a download
+          </a>
+          <a
+            class="inline-flex items-center justify-center rounded-lg border border-oryti/25 px-4 py-3 font-display text-sm font-semibold text-oryti-darker transition hover:bg-oryti-surface-light sm:px-5 sm:text-base"
+            href={howToUrl}
+          >
+            Back to {platformName} downloads
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <a
+          class="rounded-lg border border-gray-200 p-4 transition hover:border-oryti/40 hover:bg-oryti-surface-light"
+          href={howToUrl}
+        >
+          <h2 class="font-display text-lg font-bold text-oryti-darker">
+            Install guide
+          </h2>
+          <p class="mt-2 text-sm text-gray-600">
+            Review platform-specific installation notes before opening the file.
+          </p>
+        </a>
+        <a
+          class="rounded-lg border border-gray-200 p-4 transition hover:border-oryti/40 hover:bg-oryti-surface-light"
+          href="/donate"
+        >
+          <h2 class="font-display text-lg font-bold text-oryti-darker">
+            Support Oryti
+          </h2>
+          <p class="mt-2 text-sm text-gray-600">
+            Help fund infrastructure, releases, and community services.
+          </p>
+        </a>
+      </div>
+    </div>
+
+    <aside class="hidden space-y-5 2xl:block">
+      <div class="rounded-lg border border-oryti/15 bg-white p-5">
+        <h2 class="font-display text-xl font-bold text-oryti-darker">
+          Official download
+        </h2>
+        <p class="mt-2 text-sm text-gray-600">
+          Oryti downloads linked from this page are served from official Oryti
+          infrastructure.
+        </p>
+      </div>
+    </aside>
+  </section>
+
+  <script>
+    import { applyReceiptDownload } from "../../../utils/downloadReceipt";
+
+    const title = document.getElementById("download-title");
+    const copy = document.getElementById("download-copy");
+    const link = document.getElementById("download-link");
+
+    if (title && copy && link instanceof HTMLAnchorElement) {
+      applyReceiptDownload(new URLSearchParams(window.location.search).get("url"), {
+        title,
+        copy,
+        link,
+      });
+    }
+  </script>
+</BaseLayout>

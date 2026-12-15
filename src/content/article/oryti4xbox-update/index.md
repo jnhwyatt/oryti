@@ -1,0 +1,12 @@
+---
+title: "ORYTI4Xbox Update"
+date: 2012-07-04T04:00:00Z
+tags:
+  - Community
+author: Team ORYTI
+---
+
+.webp
+[![](/images/blog/Original_Xbox-300x213.webp "Original Xbox")](/images/blog/Original_Xbox.jpeg)As you should all know by now, Team ORYTI does not maintain a build for the original Xbox. With that said, a few valiant souls have continued to port over some of the more beneficial lines of ORYTI code and done other bug fixing the keep the aging Xbox as a valid option for many people out there. To this day, though more than 10 years old, the Xbox 1 remains one of the best boxes in the world for gaming, pictures, and SD video playback.
+
+Unfortunately, the dev team at our sister site ORYTI4Xbox is currently dealing with some hosting problems. So for now, those of you still benefitting from your old Xbox may find them at their new site [oryti4xbox.org.uk](https://www.oryti4xbox.org.uk/ "ORYTI4Xbox") until the hosting problems have been resolved. Plus, if you are still updating your old Xbox, it may be worth noting that their donation page is only a click away.

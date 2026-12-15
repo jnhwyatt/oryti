@@ -1,0 +1,45 @@
+name: Linux
+icon: /images/distributions/linux.webp
+version: 21
+sort_order: 2
+howto: https://oryti.wiki/view/HOW-TO:Install_Oryti_for_Linux
+releases:
+  - name: Recommended
+    title: Oryti v21.3 (Omega)
+    description: Install from Flathub or read the 'Install Guide' instructions for
+      people who already have a Linux-based OS setup.
+    downloads:
+      - name: Install Guide
+        url: https://oryti.wiki/view/HOW-TO:Install_Oryti_for_Linux?https=1
+        download_type: external
+      - name: Flathub
+        url: https://flathub.org/apps/tv.oryti.Oryti
+        download_type: external
+  - name: Prerelease
+    title: Oryti v22 (Piers) Pre-release Builds
+    description: The **Release Candidate 2** pre-release build has become available
+      because we think it is ready for wider testing and usage. It also means we
+      are closer to a stable release of v22.
+    downloads:
+      - name: Install Guide
+        url: https://oryti.wiki/view/HOW-TO:Install_Oryti_for_Linux?https=1
+        download_type: external
+  - name: Development Builds
+    title: Oryti v22 & v233 Nightly Development Builds
+    description: >-
+      **Nightly builds** are made on a daily basis and contain the most recent
+      changes. These should be considered unstable for daily usage and should
+      only be used by testers and advanced users to help us find possible bugs.
+
+
+      These builds may occassionally be unstable, so be sure to always backup before using a development/nightly build.
+
+
+      If you want a stable setup, then please install a stable build from the **Recommended** tab instead.
+
+
+      Further information: [Development builds](http://oryti.wiki/view/development_builds),  [Quality assurance testing](http://oryti.wiki/view/HOW-TO:Help_with_quality_assurance_testing), and [How to submit a bug report](http://oryti.wiki/view/HOW-TO:Submit_a_bug_report).
+    downloads:
+      - name: Install Guide
+        url: https://oryti.wiki/view/HOW-TO:Install_Oryti_for_Linux?https=1
+        download_type: external

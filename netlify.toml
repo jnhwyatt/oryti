@@ -1,0 +1,72 @@
+[build]
+  command = "astro build"
+  publish = "dist"
+
+[build.environment]
+  NODE_OPTIONS = "--max-old-space-size=4096"
+
+# Merch store is paused; send old /store links to donations until it returns.
+[[redirects]]
+from = "/store"
+to = "/donate"
+status = 302
+
+[[redirects]]
+from = "/contact-oryti-team"
+to = "/about/contact"
+
+[[redirects]]
+from = "/sponsors"
+to = "/about/sponsors"
+
+[[redirects]]
+from = "/about/oryti-foundation"
+to = "/about/foundation"
+
+[[redirects]]
+from = "/addons/browse"
+to = "/addons/omega/search"
+
+[[redirects]]
+from = "/addon-top-authors"
+to = "/addons/omega/top-authors"
+
+[[redirects]]
+from = "/addons/nexus/search"
+to = "/addons/omega/search"
+
+[[redirects]]
+from = "/addons/nexus/search/*"
+to = "/addons/omega/search/:splat"
+
+[[redirects]]
+from = "/addons/nexus/top-authors"
+to = "/addons/omega/top-authors"
+
+[[redirects]]
+from = "/addons/nexus/top-authors/*"
+to = "/addons/omega/top-authors/:splat"
+
+[[redirects]]
+from = "/get-involved"
+to = "/contribute"
+
+[[redirects]]
+from = "/contribute/donate"
+to = "/donate"
+
+[[redirects]]
+from = "/corporate-enquires"
+to = "/about/sponsors"
+
+[[redirects]]
+from = "/oryti-team"
+to = "/about/team"
+
+[[redirects]]
+from = "/feed"
+to = "rss.xml"
+
+[[redirects]]
+from = "/oryti-privacy-policy"
+to = "/about/privacy-policy"

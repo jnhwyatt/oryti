@@ -1,0 +1,289 @@
+backend:
+  repo: jnhwyatt/oryti
+  name: github
+  branch: main # Branch to update (optional; defaults to master)
+
+media_folder: "/static/images"
+public_folder: "/images"
+publish_mode: "editorial_workflow"
+
+collections:
+  - name: "blog"
+    label: "Blog"
+    label_singular: "Post"
+    folder: "src/content/article"
+    create: true
+    path: "{{title}}/index"
+    slug: "index"
+    preview_path: "/article/{{title}}"
+    media_folder: "/static/images/blog"
+    public_folder: "/images/blog"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - name: "date"
+        label: "Publish Date"
+        widget: "datetime"
+      - { label: "Author", name: "author", widget: "string", required: false }
+      - name: "tags"
+        label: "Tags"
+        widget: "select"
+        multiple: true
+        required: false
+        options: ["Community", "DevCon", "Developer", "Prerelease", "Release"]
+      - name: "featured_image"
+        label: "Featured Image"
+        widget: "object"
+        collapsed: true
+        summary: "{{fields.src}}"
+        required: false
+        fields:
+          - { name: "src", label: "Image", widget: "image", required: false }
+          - { name: "title", label: "Title", widget: "string", required: false }
+          - { name: "alt", label: "Alt text", widget: "string", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "aboutpages"
+    label: "About Pages"
+    label_singular: "About Page"
+    folder: "src/content/pages/about"
+    create: true
+    path: "{{pageslug}}"
+    identifier_field: "pageslug"
+    preview_path: "/about/{{pageslug}}"
+    media_folder: "/static/images"
+    public_folder: "/images"
+    summary: "{{fields.title}} ({{filename}}.{{extension}})"
+    sortable_fields: ["title", "commit_date"]
+    fields:
+      - { name: "pageslug", label: "Page File Name", widget: "string" }
+      - { name: "title", label: "Page Title", widget: "string" }
+      - { name: "breadcrumbs", label: "Page Header Breadcrumbs", widget: "string" }
+      - { name: "description", label: "Page Description", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "addonpages"
+    label: "Add-on Pages"
+    label_singular: "Add-on Page"
+    folder: "src/content/pages/addons"
+    create: true
+    path: "{{pageslug}}"
+    identifier_field: "pageslug"
+    preview_path: "/addons/{{pageslug}}"
+    media_folder: "/static/images"
+    public_folder: "/images"
+    summary: "{{fields.title}} ({{filename}}.{{extension}})"
+    sortable_fields: ["title", "commit_date"]
+    fields:
+      - { name: "pageslug", label: "Page File Name", widget: "string" }
+      - { name: "title", label: "Page Title", widget: "string" }
+      - { name: "breadcrumbs", label: "Page Header Breadcrumbs", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "contribpages"
+    label: "Contribute Pages"
+    label_singular: "Contribute Page"
+    folder: "src/content/pages/contribute"
+    create: true
+    path: "{{pageslug}}"
+    identifier_field: "pageslug"
+    preview_path: "/contribute/{{pageslug}}"
+    media_folder: "/static/images"
+    public_folder: "/images"
+    summary: "{{fields.title}} ({{filename}}.{{extension}})"
+    sortable_fields: ["title", "commit_date"]
+    fields:
+      - { name: "pageslug", label: "Page File Name", widget: "string" }
+      - { name: "title", label: "Page Title", widget: "string" }
+      - { name: "breadcrumbs", label: "Page Header Breadcrumbs", widget: "string" }
+      - { name: "description", label: "Page Description", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "donatepages"
+    label: "Donate Pages"
+    label_singular: "Donate Page"
+    folder: "src/content/pages/donate"
+    create: true
+    path: "{{pageslug}}"
+    identifier_field: "pageslug"
+    preview_path: "/donate/{{pageslug}}"
+    media_folder: "/static/images"
+    public_folder: "/images"
+    summary: "{{fields.title}} ({{filename}}.{{extension}})"
+    sortable_fields: ["title", "commit_date"]
+    fields:
+      - { name: "pageslug", label: "Page File Name", widget: "string" }
+      - { name: "title", label: "Page Title", widget: "string" }
+      - { name: "breadcrumbs", label: "Page Header Breadcrumbs", widget: "string" }
+      - { name: "description", label: "Page Description", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "downloadpages"
+    label: "Download Pages"
+    label_singular: "Download Page"
+    folder: "src/content/pages/download"
+    create: true
+    path: "{{pageslug}}"
+    identifier_field: "pageslug"
+    preview_path: "/download/{{pageslug}}"
+    media_folder: "/static/images"
+    public_folder: "/images"
+    summary: "{{fields.title}} ({{filename}}.{{extension}})"
+    sortable_fields: ["title", "commit_date"]
+    fields:
+      - { name: "pageslug", label: "Page File Name", widget: "string" }
+      - { name: "title", label: "Page Title", widget: "string" }
+      - { name: "breadcrumbs", label: "Page Header Breadcrumbs", widget: "string" }
+      - { name: "description", label: "Page Description", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "distribution"
+    label: "Distributions"
+    label_singular: "Distribution"
+    extension: "yaml"
+    folder: "src/data/yaml/distribution"
+    create: true
+    path: "{{name}}-{{version}}"
+    slug: "{{name}}-{{version}}"
+    identifier_field: "name"
+    summary: "{{name}} Oryti version {{version}}"
+    sortable_fields: ["name"]
+    show_preview_links: false
+    media_folder: "/src/images/distributions"
+    public_folder: "/images/distributions"
+    fields:
+      - name: "name"
+        label: "Platform"
+        widget: "select"
+        options:
+          [
+            "Windows",
+            "Linux",
+            "Android",
+            "Raspberry Pi",
+            "macOS",
+            "iOS",
+            "tvOS",
+            "webOS",
+          ]
+      - { label: "Image", name: "icon", widget: "image" }
+      - {
+          name: "version",
+          label: "Oryti Version Number",
+          widget: "number",
+          value_type: "float",
+        }
+      - {
+          name: "sort_order",
+          label: "Sort Order",
+          widget: "number",
+          value_type: "int",
+        }
+      - { name: "howto", label: "How-to Wiki Link", widget: "string" }
+      - name: "releases"
+        label: "Releases"
+        label_singular: "Release"
+        widget: "list"
+        collapsed: true
+        minimize_collapsed: true
+        summary: "{{name}} - {{title}}"
+        fields:
+          - {
+              name: "name",
+              label: "Type",
+              widget: "select",
+              options: ["Recommended", "Prerelease", "Development Builds"],
+            }
+          - { name: "title", label: "Title", widget: "string" }
+          - { name: "description", label: "Description", widget: "markdown" }
+          - name: "downloads"
+            label: "Download Links"
+            label_singular: "Download Link"
+            widget: "list"
+            collapsed: true
+            minimize_collapsed: true
+            summary: "{{name}}"
+            fields:
+              - { name: "name", label: "Title", widget: "string" }
+              - { name: "url", label: "URL", widget: "string" }
+              - {
+                  name: "download_type",
+                  label: "Download Type",
+                  widget: "select",
+                  required: false,
+                  options:
+                    [
+                      "receipt_binary",
+                      "mirror_directory",
+                      "external",
+                    ],
+                }
+  - name: "featuredaddons"
+    label: "Featured Add-ons"
+    files:
+      - name: "omegafeaturedlist"
+        label: "Omega Featured Add-ons List"
+        file: "src/data/addons/omega/featured.yaml"
+        fields:
+          - name: "addons"
+            label: "Add-ons"
+            label_singular: "Add-on"
+            widget: "list"
+            summary: "{{addonid}}"
+            fields:
+              - { name: "addonid", label: "Add-on ID", widget: "string" }
+  - name: "sponsors"
+    label: "Sponsors"
+    label_singular: "Sponsor"
+    extension: "yaml"
+    folder: "src/data/yaml/sponsor"
+    create: true
+    path: "{{name}}"
+    slug: "{{name}}"
+    identifier_field: "name"
+    sortable_fields: ["name", "sponsor_type"]
+    show_preview_links: false
+    media_folder: "/src/images/sponsors"
+    public_folder: "/images/sponsors"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "URL", name: "slug", widget: "string" }
+      - {
+          label: "Sponsor Type",
+          name: "sponsor_type",
+          widget: "select",
+          options: ["Financial", "Infrastructure"],
+        }
+      - name: "image"
+        label: "Image"
+        widget: "object"
+        collapsed: true
+        summary: "{{fields.src}}"
+        fields:
+          - { name: "src", label: "Image", widget: "image" }
+          - { name: "title", label: "Title", widget: "string" }
+          - { name: "alt", label: "Alt text", widget: "string" }
+      - { label: "Description", name: "body", widget: "markdown" }
+      - {
+          name: "sort_order",
+          label: "Sort Order",
+          widget: "number",
+          value_type: "int",
+        }
+  - name: "store"
+    label: "Store (paused)"
+    description: "The merch store is paused: these items are not shown anywhere on the site, and /store redirects to /donate. Do not add the store-cta section to pages until the store returns."
+    label_singular: "Item"
+    extension: "yaml"
+    folder: "src/data/yaml/store"
+    create: true
+    path: "{{name}}"
+    slug: "{{name}}"
+    identifier_field: "name"
+    sortable_fields: ["name", "group_number"]
+    show_preview_links: false
+    media_folder: "/src/images/store"
+    public_folder: "/images/store"
+    fields:
+      - { label: "Item", name: "name", widget: "string" }
+      - { label: "URL", name: "slug", widget: "string" }
+      - {
+          label: "Group Number",
+          name: "group_number",
+          widget: "number",
+          value_type: "int",
+        }
+      - { label: "Image", name: "icon", widget: "image" }

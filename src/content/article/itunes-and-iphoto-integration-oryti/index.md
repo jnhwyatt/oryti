@@ -1,0 +1,50 @@
+---
+title: "iTunes and iPhoto Integration in ORYTI"
+date: 2008-09-17T04:00:00Z
+author: Team ORYTI
+---
+
+ORYTI for Mac – Atlantis Beta 1, includes two new plugins that allow users to access their organized media in iTunes and iPhoto from within ORYTI. (_Both released under GPL, see update at the end of this post_)
+
+### **iTunes**
+
+- The iTunes plugin is in the **Music** section.  
+  ![](/images/blog/screenshot000_small.webp)
+- To start using it, you need to first import your iTunes library. You can do that by selecting the \<\<Import My iTunes Library\>\> entry. A library with about 15,000 songs takes a little under 20 seconds on initial import. YMMV. (Note that importing the library doesn’t involve copying the media into different locations, so you don’t have to worry about duplicating the actual files.)  
+  ![](/images/blog/screenshot001_small.webp)
+- Once your library has been imported you’ll be able to access its playlists, ratings etc. Since the media is made available in the file system layer, you can perform common tasks like queuing up your _Top 25 Most Played_ followed by all _5 star rated tracks_. You can even create new playlists by combining one or more of your iTunes playlists using ORYTI’s playlist editor.  
+  ![](/images/blog/screenshot003_small.webp)![](/images/blog/screenshot002_small.webp)
+
+### **iPhoto**
+
+- The iPhoto plugin is in the **Pictures** section. Similar to the iTunes plugin, you need to import your iPhoto Library into ORYTI first. The process is fairly quick but again depends on the number of photographs in your library.  
+  ![](/images/blog/screenshot005_small.webp)
+- Once imported, you will be able to browse your photos by Albums, Events and Ratings.  
+  ![](/images/blog/screenshot004_small.webp)
+
+### **A Few Tips**
+
+- **iPhoto Screensaver:** You can assign a particular event or album as ORYTI’s [Slideshow](https://oryti.wiki/view/Appearance_Settings "ORYTI Slideshow Screensaver") screensaver’s folder (under Settings, Appearance, Screensaver) and ORYTI will play a slideshow of the selected album when it switches to screensaver mode.
+- **iTunes Mix and Match:** Since the iTunes library is exposed as a bunch of directories, you can create new playlists in ORYTI that contain a combination of tracks from your iTunes library and your ORYTI library. _Note that this doesn’t apply to [smart playlists](https://oryti.wiki/view/Playlists)_.
+- **iTunes Videos and Movies:** Even though the iTunes library is exposed under Music, you will still be able to access videos in any of your iTunes playlists that are supported by ORYTI. For example, if you have any TV shows (unprotected) in your TV Shows playlist, you will be able to play them directly from ORYTI.
+
+### **Known Limitations**
+
+- **iTunes**: Playing back protected content is not yet supported.
+- **iTunes**: Accessing shared iTunes libraries from other computers is not supported.
+- **iTunes**: Playlist order is not always properly respected.
+- **iTunes**: Album art from the iTunes library is not used. In other words, only embedded album art will be shown.
+- **iTunes and iPhoto**: The libraries currently need to be re-imported if new media is added to them.
+- **iPhoto**: Keyword search is not yet implemented.
+
+### **The Future**
+
+We hope to improve the integration between media on the Mac and ORYTI and make it as seamless as possible, since that is inherently what ORYTI is about. Areas of improvement include automatic syncing of libraries, using available artwork from iTunes, importing smart playlists as ORYTI’s smart playlists etc.
+
+### **Feedback**
+
+If you have any suggestions, feature requests or bug reports, feel free to post them as comments here, or if you want more eyes on it, on the [forums](https://forum.oryti.tv/). Feedback is always welcome.
+
+**_Update_**: [Forum thread](https://forum.oryti.tv/showthread.php?tid=37313) on the subject.
+
+**_Update regarding License_**: Both these plugins are released under GPL and their code can be checked out from our [ORYTI addons repository](https://code.google.com/archive/p/oryti-addons). Unfortunately, our Beta 1 release ended up with the restrictive license I was using for testing. Apologies for that, it was my mistake.
