@@ -1,0 +1,21 @@
+name: diag
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: setup msys2
+        shell: cmd
+        run: tools\buildsteps\windows\x64\download-msys2.bat
+      - name: probe posix paths
+        shell: cmd
+        run: |
+          set MSYS2_PATH_TYPE=inherit
+          project\BuildDependencies\msys64\usr\bin\sh.exe --login -c "echo PWD=`pwd`; echo ORYTI=`cygpath -w /oryti 2>/dev/null`; ls /oryti/version.txt 2>&1; echo TOOLS=`ls /oryti/tools 2>&1 | head -1`"
+      - name: probe mintty mapping
+        shell: cmd
+        run: |
+          project\BuildDependencies\msys64\usr\bin\mintty.exe -d -i /msys2.ico /usr/bin/bash --login -c "pwd > /tmp_probe.txt; cygpath -w /oryti >> /tmp_probe.txt; ls /oryti/version.txt >> /tmp_probe.txt 2>&1" || echo mintty-exit-%ERRORLEVEL%
+          type project\BuildDependencies\msys64\tmp_probe.txt 2>nul || echo NO-PROBE-FILE
