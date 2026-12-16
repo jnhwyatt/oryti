@@ -1,4 +1,4 @@
-![Oryti Logo](resources/banner_slim.png)
+![Oryti Logo](resources/oryti-banner-slim.svg)
 
 # Oryti's Documentation Home
 Welcome to Oryti's documentation home. Geared at developers, it contains platform specific build guides, **[code guidelines](CODE_GUIDELINES.md)**, a **[git guide](GIT-FU.md)** streamlined for Oryti's workflow and Doxygen's resources, ready to generate **[code documentation](doxygen/README.md)**.
