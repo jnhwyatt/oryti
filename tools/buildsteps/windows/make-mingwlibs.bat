@@ -60,6 +60,7 @@ IF %opt%==sh (
   IF EXIST %WORKDIR%\project\BuildDependencies\%msys2%\usr\bin\sh.exe (
     ECHO starting sh shell
     %WORKDIR%\project\BuildDependencies\%msys2%\usr\bin\sh.exe --login -i /oryti/tools/buildsteps/windows/make-mingwlibs.sh --prompt=%PROMPTLEVEL% --mode=%BUILDMODE% --build32=%build32% --build64=%build64% --buildArm=%buildArm% --win10=%win10%
+    IF ERRORLEVEL 1 GOTO ENDWITHERROR
     GOTO END
   ) ELSE (
     GOTO ENDWITHERROR

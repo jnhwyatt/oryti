@@ -42,7 +42,7 @@ else
     echo press a key to close the window
     read
   fi
-  exit
+  exit 1
 fi
 
 if [[ $win10 = "no" ]]; then
@@ -97,7 +97,7 @@ echo -ne "\033]0;building FFmpeg $TRIPLET\007"
 echo "-------------------------------------------------"
 echo " building FFmpeg $TRIPLET"
 echo "-------------------------------------------------"
-./buildffmpeg.sh $MAKECLEAN
+./buildffmpeg.sh $MAKECLEAN || { throwerror FFmpeg; return 1; }
 checkfiles lib/avcodec.lib lib/avformat.lib lib/avutil.lib lib/postproc.lib lib/swscale.lib lib/avfilter.lib lib/swresample.lib
 echo "-------------------------------------------------"
 echo " building of FFmpeg $TRIPLET done..."
@@ -124,9 +124,10 @@ run_builds() {
           echo "-------------------------------------------------------------------------------"
           echo " $TRIPLET build environment not configured, please run download-msys2.bat"
           echo "-------------------------------------------------------------------------------"
+          return 1
         else
           source $profile_path
-          buildProcess
+          buildProcess || return $?
           echo "-------------------------------------------------------------------------------"
           echo " compile all libs $TRIPLET done..."
           echo "-------------------------------------------------------------------------------"
@@ -150,7 +151,7 @@ else
   MAKECLEAN="noclean"
 fi
 
-run_builds
+run_builds || exit $?
 
 echo -e "\033]0;compiling done...\007"
 echo

@@ -8,4 +8,6 @@ IF ERRORLEVEL 1 (
   EXIT /B 1
 )
 CALL make-mingwlibs.bat build64 %*
+SET "ORYTI_EXIT_CODE=%ERRORLEVEL%"
 POPD
+EXIT /B %ORYTI_EXIT_CODE%

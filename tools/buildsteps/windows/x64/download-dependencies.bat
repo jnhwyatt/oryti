@@ -2,4 +2,6 @@
 
 PUSHD %~dp0\..
 CALL download-dependencies.bat x64
+SET "ORYTI_EXIT_CODE=%ERRORLEVEL%"
 POPD
+EXIT /B %ORYTI_EXIT_CODE%

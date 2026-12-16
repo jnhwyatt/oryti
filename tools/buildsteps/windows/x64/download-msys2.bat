@@ -2,4 +2,6 @@
 
 PUSHD %~dp0\..
 CALL download-msys2.bat %*
+SET "ORYTI_EXIT_CODE=%ERRORLEVEL%"
 POPD
+EXIT /B %ORYTI_EXIT_CODE%

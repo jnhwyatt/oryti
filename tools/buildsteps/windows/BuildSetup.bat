@@ -65,13 +65,13 @@ set WORKSPACE=%base_dir%\oryti-build.%TARGET_PLATFORM%
   PUSHD %WORKSPACE%
 
   cmake.exe -G "%cmakeGenerator%" -A %cmakeArch% -T host=x64 %cmakeProps% %base_dir%
-  IF %errorlevel%==1 (
+  IF ERRORLEVEL 1 (
     set DIETEXT="%APP_NAME%.EXE failed to build!"
     goto DIE
   )
 
   cmake.exe --build . --config "%buildconfig%"
-  IF %errorlevel%==1 (
+  IF ERRORLEVEL 1 (
     set DIETEXT="%APP_NAME%.EXE failed to build!"
     goto DIE
   )
@@ -158,7 +158,7 @@ set WORKSPACE=%base_dir%\oryti-build.%TARGET_PLATFORM%
       call make-addons.bat clean
     )
     call make-addons.bat
-    IF %errorlevel%==1 (
+    IF ERRORLEVEL 1 (
       set DIETEXT="failed to build addons"
       cd %build_path%
       goto DIE

@@ -1,0 +1,80 @@
+name: Windows x64 test installer
+on:
+  push:
+    branches: [windows-x64-test-build]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ffmpeg:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - shell: cmd
+        run: tools\buildsteps\windows\x64\download-dependencies.bat
+      - shell: cmd
+        run: tools\buildsteps\windows\x64\download-msys2.bat
+      - name: Build native libraries without prompts
+        shell: cmd
+        run: tools\buildsteps\windows\x64\make-mingwlibs.bat noprompt sh
+      - name: Validate native libraries
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $prefix = 'project/BuildDependencies/mingwlibs/x64'
+          foreach ($lib in @('avcodec','avformat','avutil','postproc','swscale','avfilter','swresample')) {
+            if (!(Test-Path "$prefix/lib/$lib.lib")) { throw "Missing $lib.lib" }
+          }
+          if (Test-Path 'project/Win32BuildSetup/errormingw') { throw 'FFmpeg build error marker exists' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oryti-windows-x64-native
+          path: project/BuildDependencies/mingwlibs/x64/
+          if-no-files-found: error
+          retention-days: 7
+  installer:
+    needs: ffmpeg
+    runs-on: windows-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - shell: cmd
+        run: tools\buildsteps\windows\x64\download-dependencies.bat
+      - shell: cmd
+        run: tools\buildsteps\windows\x64\download-msys2.bat
+      - uses: actions/download-artifact@v4
+        with:
+          name: oryti-windows-x64-native
+          path: project/BuildDependencies/mingwlibs/x64/
+      - name: Build installer including binary add-ons
+        shell: cmd
+        run: tools\buildsteps\windows\x64\BuildSetup.bat clean noprompt sh
+      - name: Validate installer and application architecture
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installers = @(Get-ChildItem project/Win32BuildSetup -File -Filter '*Setup*.exe')
+          if ($installers.Count -ne 1) { throw "Expected one installer, got $($installers.Count)" }
+          $app = Get-Item project/Win32BuildSetup/BUILD_WIN32/application/oryti.exe
+          $stream = [IO.File]::OpenRead($app.FullName)
+          try {
+            $reader = [IO.BinaryReader]::new($stream)
+            if ($reader.ReadUInt16() -ne 0x5a4d) { throw 'Invalid DOS header' }
+            $stream.Position = 0x3c
+            $stream.Position = $reader.ReadUInt32()
+            if ($reader.ReadUInt32() -ne 0x4550) { throw 'Invalid PE header' }
+            if ($reader.ReadUInt16() -ne 0x8664) { throw 'Application is not x64' }
+          } finally { $stream.Dispose() }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item $installers[0].FullName dist/oryti-windows-x64-test.exe
+          Get-FileHash dist/oryti-windows-x64-test.exe -Algorithm SHA256 | Format-List | Out-File dist/SHA256SUMS.txt
+          Get-AuthenticodeSignature dist/oryti-windows-x64-test.exe | Select-Object Status,StatusMessage | Format-List | Out-File dist/signing.txt
+          $env:GITHUB_SHA | Out-File dist/source-commit.txt
+          'TEST ONLY: Runtime compatibility and release approval are outstanding.' | Out-File dist/RELEASE-STATUS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oryti-windows-x64-test
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
