@@ -29,6 +29,12 @@
         "  def flush(self):\n" \
         "    " MODULE ".log('.')\n" \
         "import sys\n" \
+        "sys.modules['xbmc'] = __import__('oryti')\n" \
+        "sys.modules['xbmcaddon'] = __import__('orytiaddon')\n" \
+        "sys.modules['xbmcgui'] = __import__('orytigui')\n" \
+        "sys.modules['xbmcplugin'] = __import__('orytiplugin')\n" \
+        "sys.modules['xbmcvfs'] = __import__('orytivfs')\n" \
+        "sys.modules['xbmcdrm'] = __import__('orytidrm')\n" \
         "sys.stdout = orytiout()\n" \
         "sys.stderr = orytiout(" MODULE ".LOGERROR)\n" \
         ""

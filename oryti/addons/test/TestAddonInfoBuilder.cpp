@@ -177,3 +177,110 @@ TEST_F(TestAddonInfoBuilder, TestGenerate_DBEntry)
   ASSERT_NE(info, addon->ExtraInfo().end());
   EXPECT_EQ(info->second, "marsian");
 }
+
+// Verify the original Kodi Omega extension identifiers without altering third-party manifests.
+TEST_F(TestAddonInfoBuilder, KodiOmegaExtensionAliases)
+{
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.metadata.scraper.albums"), AddonType::SCRAPER_ALBUMS);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.metadata.scraper.artists"), AddonType::SCRAPER_ARTISTS);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.metadata.scraper.movies"), AddonType::SCRAPER_MOVIES);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.metadata.scraper.musicvideos"), AddonType::SCRAPER_MUSICVIDEOS);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.metadata.scraper.tvshows"), AddonType::SCRAPER_TVSHOWS);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.metadata.scraper.library"), AddonType::SCRAPER_LIBRARY);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.ui.screensaver"), AddonType::SCREENSAVER);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.player.musicviz"), AddonType::VISUALIZATION);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.python.pluginsource"), AddonType::PLUGIN);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.python.script"), AddonType::SCRIPT);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.python.weather"), AddonType::SCRIPT_WEATHER);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.python.lyrics"), AddonType::SCRIPT_LYRICS);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.python.library"), AddonType::SCRIPT_LIBRARY);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.python.module"), AddonType::SCRIPT_MODULE);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.subtitle.module"), AddonType::SUBTITLE_MODULE);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.context.item"), AddonType::CONTEXTMENU_ITEM);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.game.controller"), AddonType::GAME_CONTROLLER);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.gui.skin"), AddonType::SKIN);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.webinterface"), AddonType::WEB_INTERFACE);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.addon.repository"), AddonType::REPOSITORY);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.pvrclient"), AddonType::PVRDLL);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.gameclient"), AddonType::GAMEDLL);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.peripheral"), AddonType::PERIPHERALDLL);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.addon.video"), AddonType::VIDEO);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.addon.audio"), AddonType::AUDIO);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.addon.image"), AddonType::IMAGE);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.addon.executable"), AddonType::EXECUTABLE);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.addon.game"), AddonType::GAME);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.audioencoder"), AddonType::AUDIOENCODER);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.audiodecoder"), AddonType::AUDIODECODER);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.service"), AddonType::SERVICE);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.resource.images"), AddonType::RESOURCE_IMAGES);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.resource.language"), AddonType::RESOURCE_LANGUAGE);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.resource.uisounds"), AddonType::RESOURCE_UISOUNDS);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.resource.games"), AddonType::RESOURCE_GAMES);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.resource.font"), AddonType::RESOURCE_FONT);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.inputstream"), AddonType::INPUTSTREAM);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.vfs"), AddonType::VFS);
+  EXPECT_EQ(CAddonInfo::TranslateType("kodi.imagedecoder"), AddonType::IMAGEDECODER);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.pvrclient"), AddonType::PVRDLL);
+  EXPECT_EQ(CAddonInfo::TranslateType("oryti.python.pluginsource"), AddonType::PLUGIN);
+  EXPECT_EQ(CAddonInfo::TranslateType("xbmc.nonexistent.extension"), AddonType::UNKNOWN);
+}
+
+TEST_F(TestAddonInfoBuilder, KodiOmegaManifestMetadata)
+{
+  for (const char* metadataPoint : {"xbmc.addon.metadata", "kodi.addon.metadata",
+                                    "oryti.addon.metadata"})
+  {
+    SCOPED_TRACE(metadataPoint);
+    const std::string xml = std::string(R"xml(<addon id="plugin.video.compatibilitytest"
+      name="Compatibility test" version="1.0.0" provider-name="Test">
+      <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+      </extension>
+      <extension point=")xml") + metadataPoint + R"xml(">
+        <summary lang="en">Compatibility summary</summary>
+        <description lang="en">Compatibility description</description>
+        <platform>all</platform>
+      </extension>
+    </addon>)xml";
+    CORYTITinyXML doc;
+    ASSERT_TRUE(doc.Parse(xml));
+    ASSERT_NE(nullptr, doc.RootElement());
+    RepositoryDirInfo repo;
+    AddonInfoPtr addon = CAddonInfoBuilder::Generate(doc.RootElement(), repo);
+    ASSERT_NE(nullptr, addon);
+    EXPECT_EQ(addon->MainType(), AddonType::PLUGIN);
+    EXPECT_EQ(addon->Summary(), "Compatibility summary");
+    EXPECT_EQ(addon->Description(), "Compatibility description");
+  }
+}
+
+TEST_F(TestAddonInfoBuilder, KodiOmegaDependencyIdentifiers)
+{
+  const std::string xml = R"xml(<addon id="plugin.video.compatibilitytest"
+      name="Compatibility test" version="1.0.0" provider-name="Test">
+      <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="xbmc.gui" version="5.17.0"/>
+        <import addon="xbmc.unknown" version="1.0.0"/>
+        <import addon="script.module.requests" version="2.19.1" optional="true"/>
+      </requires>
+      <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+      </extension>
+    </addon>)xml";
+  CORYTITinyXML doc;
+  ASSERT_TRUE(doc.Parse(xml));
+  ASSERT_NE(nullptr, doc.RootElement());
+  RepositoryDirInfo repo;
+  AddonInfoPtr addon = CAddonInfoBuilder::Generate(doc.RootElement(), repo);
+  ASSERT_NE(nullptr, addon);
+  const auto& deps = addon->GetDependencies();
+  ASSERT_EQ(deps.size(), 4u);
+  EXPECT_EQ(deps[0].id, "oryti.python");
+  EXPECT_EQ(deps[0].version.asString(), "3.0.0");
+  EXPECT_FALSE(deps[0].optional);
+  EXPECT_EQ(deps[1].id, "oryti.gui");
+  EXPECT_EQ(deps[2].id, "xbmc.unknown");
+  EXPECT_EQ(deps[3].id, "script.module.requests");
+  EXPECT_TRUE(deps[3].optional);
+}
