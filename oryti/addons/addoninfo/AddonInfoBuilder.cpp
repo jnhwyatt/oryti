@@ -355,7 +355,20 @@ bool CAddonInfoBuilder::ParseXML(const AddonInfoPtr& addon,
         bool optional = false;
         child->QueryBoolAttribute("optional", &optional);
 
-        addon->m_dependencies.emplace_back(child->Attribute("addon"), CAddonVersion(minVersion),
+        std::string dependencyId = child->Attribute("addon");
+        // Normalise only known bundled API IDs with matching Omega version manifests.
+        // Never rewrite arbitrary third-party IDs or bypass version checks.
+        if (dependencyId == "xbmc.core")
+          dependencyId = "oryti.core";
+        else if (dependencyId == "xbmc.gui")
+          dependencyId = "oryti.gui";
+        else if (dependencyId == "xbmc.metadata")
+          dependencyId = "oryti.metadata";
+        else if (dependencyId == "xbmc.python")
+          dependencyId = "oryti.python";
+        else if (dependencyId == "xbmc.webinterface")
+          dependencyId = "oryti.webinterface";
+        addon->m_dependencies.emplace_back(dependencyId, CAddonVersion(minVersion),
                                            CAddonVersion(version), optional);
       }
     }

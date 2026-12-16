@@ -253,3 +253,34 @@ TEST_F(TestAddonInfoBuilder, KodiOmegaManifestMetadata)
     EXPECT_EQ(addon->Description(), "Compatibility description");
   }
 }
+
+TEST_F(TestAddonInfoBuilder, KodiOmegaDependencyIdentifiers)
+{
+  const std::string xml = R"xml(<addon id="plugin.video.compatibilitytest"
+      name="Compatibility test" version="1.0.0" provider-name="Test">
+      <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="xbmc.gui" version="5.17.0"/>
+        <import addon="xbmc.unknown" version="1.0.0"/>
+        <import addon="script.module.requests" version="2.19.1" optional="true"/>
+      </requires>
+      <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+      </extension>
+    </addon>)xml";
+  CORYTITinyXML doc;
+  ASSERT_TRUE(doc.Parse(xml));
+  ASSERT_NE(nullptr, doc.RootElement());
+  RepositoryDirInfo repo;
+  AddonInfoPtr addon = CAddonInfoBuilder::Generate(doc.RootElement(), repo);
+  ASSERT_NE(nullptr, addon);
+  const auto& deps = addon->GetDependencies();
+  ASSERT_EQ(deps.size(), 4u);
+  EXPECT_EQ(deps[0].id, "oryti.python");
+  EXPECT_EQ(deps[0].version.asString(), "3.0.0");
+  EXPECT_FALSE(deps[0].optional);
+  EXPECT_EQ(deps[1].id, "oryti.gui");
+  EXPECT_EQ(deps[2].id, "xbmc.unknown");
+  EXPECT_EQ(deps[3].id, "script.module.requests");
+  EXPECT_TRUE(deps[3].optional);
+}

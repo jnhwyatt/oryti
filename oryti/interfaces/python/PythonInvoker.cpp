@@ -645,7 +645,16 @@ void CPythonInvoker::onPythonModuleInitialization(void* moduleDict)
   PyDict_SetItemString(moduleDictionary, "__orytiapiversion__",
                        PyObjectPtr(PyUnicode_FromString(version.asString().c_str())).get());
 
-  PyDict_SetItemString(moduleDictionary, "__orytiinvokerid__", PyLong_FromLong(GetId()));
+  PyObjectPtr invokerId(PyLong_FromLong(GetId()));
+  PyDict_SetItemString(moduleDictionary, "__orytiinvokerid__", invokerId.get());
+
+  // Expose the upstream script context names as the same Python objects.
+  if (PyObject* value = PyDict_GetItemString(moduleDictionary, "__orytiaddonid__"))
+    PyDict_SetItemString(moduleDictionary, "__xbmcaddonid__", value);
+  if (PyObject* value = PyDict_GetItemString(moduleDictionary, "__orytiapiversion__"))
+    PyDict_SetItemString(moduleDictionary, "__xbmcapiversion__", value);
+  if (PyObject* value = PyDict_GetItemString(moduleDictionary, "__orytiinvokerid__"))
+    PyDict_SetItemString(moduleDictionary, "__xbmcinvokerid__", value);
 
   CLog::Log(LOGDEBUG,
             "CPythonInvoker({}, {}): instantiating addon using automatically obtained id of \"{}\" "
