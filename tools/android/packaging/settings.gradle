@@ -1,5 +1,5 @@
-include 'xbmc'
+include 'oryti'
 
-rootProject.name = "XBMC"
+rootProject.name = "Oryti"
 
-project(':xbmc').projectDir = new File('xbmc')
+project(':oryti').projectDir = new File('oryti')
