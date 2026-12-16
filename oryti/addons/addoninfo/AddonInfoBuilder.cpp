@@ -386,7 +386,8 @@ bool CAddonInfoBuilder::ParseXML(const AddonInfoPtr& addon,
   {
     const std::string point = StringUtils::CreateFromCString(child->Attribute("point"));
 
-    if (point == "oryti.addon.metadata" || point == "oryti.addon.metadata")
+    if (point == "oryti.addon.metadata" || point == "kodi.addon.metadata" ||
+        point == "xbmc.addon.metadata")
     {
       /*
        * Parse addon.xml "<path">...</path>" (special related to repository path),
