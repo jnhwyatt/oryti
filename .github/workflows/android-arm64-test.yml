@@ -48,6 +48,14 @@ jobs:
           mkdir -p "$HOME/oryti-tarballs" "$HOME/oryti-depends"
           ./bootstrap
           ./configure --host=aarch64-linux-android --with-tarballs="$HOME/oryti-tarballs" --with-sdk-path="$ORYTI_SDK" --with-ndk-path="$ORYTI_NDK" --prefix="$HOME/oryti-depends" --enable-debug=no
+          # Fail before the expensive dependency build if Autoconf did not
+          # expand the host/target architecture macros.
+          grep -Eq '^NATIVE_ARCH_DEFINES=.*-DTARGET_POSIX.*-DTARGET_LINUX' Makefile.include
+          grep -Eq '^ARCH_DEFINES=.*-DTARGET_ANDROID' Makefile.include
+          if grep -Eq '^((NATIVE_)?ARCH_DEFINES)=.*@[A-Za-z_]+@' Makefile.include; then
+            echo "Unexpanded architecture definitions" >&2
+            exit 1
+          fi
           make -j"$(nproc)" 2>&1 | tee "$RUNNER_TEMP/oryti-depends.log"
       - name: Compile Oryti and package APK
         shell: bash

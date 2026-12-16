@@ -517,7 +517,7 @@ case $use_platform in
     AC_MSG_ERROR(unsupported platform ($use_platform))
 esac
 
-ORYTI_SETUP_ARCH_DEFINES()
+XBMC_SETUP_ARCH_DEFINES()
 
 case $build in
   *darwin*)
